@@ -1,4 +1,5 @@
-"""Find the tools under utils/tools and launch them from one widget (embedded by another project's tools_launcher.py).
+# %%
+"""Find the tools under utils/tools and launch them from one widget: run this file as a notebook, or embed show_gui().
 
 A tool is a subfolder of utils/tools holding a ``tool.toml`` manifest::
 
@@ -9,6 +10,8 @@ A tool is a subfolder of utils/tools holding a ``tool.toml`` manifest::
 
 Manifests are read without importing anything. A tool's module is imported only when its button is clicked,
 so a tool whose optional packages are missing fails on its own button, not the whole launcher.
+
+Run this file as a notebook (VS Code / Jupyter, py:percent cells) to get the launcher, or from code:
 
     from utils.tools.launcher import show_gui, discover_tools
     display(show_gui())        # Jupyter
@@ -139,3 +142,9 @@ def show_gui(package: str = 'utils.tools'):
     bar = w.HBox(list(buttons.values()))
     bar.layout.flex_flow = 'row wrap'
     return w.VBox([bar, status, *boxes.values()])
+
+
+# %%
+if __name__ == '__main__':
+    from IPython.display import display
+    display(show_gui())

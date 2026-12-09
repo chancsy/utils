@@ -1,11 +1,6 @@
 import sys
 from dataclasses import dataclass
-import os as _os
-if __name__ == '__main__':
-    sys.path.insert(0, _os.path.join(_os.path.dirname(__file__), '..', '..', '..'))
-    from utils.utilities import UtilityFunctions
-else:
-    from ..utilities import UtilityFunctions
+from ..utilities import UtilityFunctions
 
 utils = UtilityFunctions()
 
@@ -307,11 +302,3 @@ class InputSimulator:
             self._win.focus_window(orig_handle)
         if blocking:
             self.allow_input()
-
-
-if __name__ == '__main__':
-    demo_target = utils.get_user_input('Select demo target (window/input): ', str, 'window')
-    if demo_target and demo_target.strip().lower().startswith('i'):
-        utils.demo(InputSimulator())
-    else:
-        utils.demo(WindowManager())

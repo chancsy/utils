@@ -1,9 +1,4 @@
-import sys, os as _os
-if __name__ == '__main__':
-    sys.path.insert(0, _os.path.join(_os.path.dirname(__file__), '..', '..', '..'))
-    from utils.utilities import UtilityFunctions
-else:
-    from ..utilities import UtilityFunctions
+from ..utilities import UtilityFunctions
 
 utils = UtilityFunctions()
 
@@ -184,8 +179,3 @@ class UIUtils:
             {'label': 'Min len', 'name': 'min_password_len', 'type': int, 'default': 1, 'width': '60px'},
         ]},
     ]
-
-
-if __name__ == '__main__':
-    ui = UIUtils()
-    utils.demo(ui)

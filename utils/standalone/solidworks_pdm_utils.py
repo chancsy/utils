@@ -67,11 +67,7 @@ import shutil
 import stat
 import sys
 
-if __name__ == '__main__':
-    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-    from utils.utilities import UtilityFunctions
-else:
-    from ..utilities import UtilityFunctions
+from ..utilities import UtilityFunctions
 
 _utils = UtilityFunctions()
 

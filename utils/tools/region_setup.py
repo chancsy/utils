@@ -1,9 +1,4 @@
-import sys, os as _os
-if __name__ == '__main__':
-    sys.path.insert(0, _os.path.join(_os.path.dirname(__file__), '..', '..', '..'))
-    from utils.utilities import UtilityFunctions
-else:
-    from ..utilities import UtilityFunctions
+from ..utilities import UtilityFunctions
 utils = UtilityFunctions()
 
 import json
@@ -253,10 +248,11 @@ class RegionSetupTool:
 
 
 if __name__ == '__main__':
-    # Quick standalone test: load a screenshot file and define 2 regions
+    # Quick standalone test: load a screenshot file and define 2 regions.
+    # Run as a module (relative imports): python -m utils.tools.region_setup <screenshot.png>
     import sys
     if len(sys.argv) < 2:
-        print('Usage: python region_setup.py <screenshot.png>')
+        print('Usage: python -m utils.tools.region_setup <screenshot.png>')
         sys.exit(1)
     tool = RegionSetupTool(['region_1', 'region_2'], screenshot=sys.argv[1])
     result = tool.run('test_config.json')

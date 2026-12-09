@@ -18,65 +18,65 @@ utils/utilities.py  [stdlib]  L82-100  UtilityFunctions, TestClass
 utils/_internal/util_binary.py  [stdlib]  L102-127  UtilityBinaryMixin
 utils/_internal/util_collections.py  [stdlib]  L129-137  UtilityCollectionsMixin
 utils/_internal/util_dataframe.py  [needs: pandas]  L139-146  UtilityDataFrameMixin
-utils/_internal/util_demo.py  [stdlib]  L148-157  resolve_demo_input, call_demo_function, UtilityDemoMixin  - Coerce a single raw user value (from CLI or widget) according to an inp-dict…
-utils/_internal/util_filesystem.py  [stdlib]  L159-182  UtilityFilesystemMixin
-utils/_internal/util_ipython.py  [needs: IPython]  L184-201  UtilityIPythonMixin
-utils/_internal/util_lan_monitor.py  [stdlib]  L203-213  LanMonitorClient, LanMonitorServer
-utils/_internal/util_output.py  [stdlib]  L215-226  TeeStringIO, UtilityOutputMixin
-utils/_internal/util_runtime.py  [needs: gitinfo, requests]  L228-253  UtilityRuntimeMixin
-utils/_internal/util_testing.py  [stdlib]  L255-259  UtilityTestingMixin
-utils/_internal/util_text.py  [stdlib]  L261-281  UtilityTextMixin
-utils/_internal/util_threads.py  [stdlib]  L283-286  UtilityThreadMixin
-utils/_internal/util_time.py  [stdlib]  L288-306  UtilityTimeMixin
-utils/_internal/util_web.py  [needs: IPython, requests, truststore]  L308-327  UtilityWebMixin
-utils/standalone/adb_utils.py  [needs: cv2, numpy]  L329-357  AdbUtils
-utils/standalone/clipboard_utils.py  [needs: pyperclip]  L359-364  Clipboard
-utils/standalone/cryptography_utils.py  [needs: cryptography]  L366-375  Cryptography
-utils/standalone/electronics_utils.py  [needs: eseries]  L377-388  Electronics
-utils/standalone/elevate_utils.py  [needs: pythoncom, pywintypes, win32api, win32com, win32con, win32cred, win32event, win32process]  L390-399  ElevationError, is_admin, current_user, ask_password, params, call  - On-demand elevation: run a batch of a module's own calls in a short-lived…
-utils/standalone/git_actions.py  [stdlib]  L401-421  git_clone_bare, git_fetch, git_fetch_all, git_last_commit_info, git_archive_zip, git_checkout, … (+11)  - Thin subprocess wrappers for driving git as an action against an arbitrary repo…
-utils/standalone/log_actions.py  [stdlib]  L423-435  new_log, latest_log, add_lines, PrintLogger, print_logging_start, print_logging_end, … (+1)  - Generic session-wide print() logging to disk.
-utils/standalone/math_utils.py  [needs: numpy, sympy]  L437-456  IntegerLimits, MathUtils, EquationSolver
-utils/standalone/pdf_utils.py  [needs: pikepdf]  L458-467  PdfUtils
-utils/standalone/playwright_actions.py  [needs: playwright]  L469-476  PlaywrightUtils
-utils/standalone/scrcpy_utils.py  [needs: cv2]  L478-490  find_scrcpy, scrcpy_adb, resolve_adb, ScrcpyCapture, launch_scrcpy  - scrcpy (Android screen mirroring) helpers: find scrcpy and the adb to pair with…
-utils/standalone/selenium_utils.py  [needs: selenium, webdriver_manager]  L492-507  SeleniumUtils
-utils/standalone/slack_utils.py  [needs: slack_sdk]  L509-514  SlackUtils
-utils/standalone/solidworks_pdm_utils.py  [needs: pythoncom, win32com]  L516-533  SolidWorksPDM  - SolidWorks PDM Vault utilities.
-utils/standalone/sql_utils.py  [needs: pandas, pyodbc]  L535-542  SQL
-utils/standalone/sqlite_utils.py  [stdlib]  L544-558  SQLite
-utils/standalone/ui_utils.py  [stdlib]  L560-568  UIUtils
-utils/standalone/widget_utils.py  [needs: IPython, ipywidgets]  L570-603  Widgets, MultiSelectMoveButtons, TabbedTextareaPanel, build_lib_demo_widget, LogPanel, WidgetStdout, … (+1)
-utils/standalone/win_automation_utils.py  [needs: cv2, mss, numpy, pyautogui, pycaw, pygetwindow, pynput, win32gui]  L605-629  WindowSize, WindowPos, MousePos, WindowInfo, WindowManager, InputSimulator
-utils/standalone/win_service_utils.py  [needs: pywintypes, servicemanager, win32api, win32con, win32security, win32service, win32serviceutil]  L631-665  ServiceError, set_notify, ServiceInfo, host_exe, dll_dirs, check_password, … (+17)  - Windows services in Python (pywin32, Windows only): install / uninstall, start…
-utils/tools/env_path_editor/__init__.py  [stdlib]  L667-674  in_path, update_user_path, add_user_path, remove_user_path  - Env Path Editor - view, check and edit the Windows User / System PATH.
-utils/tools/env_path_editor/_winpath.py  [stdlib]  L676-697  Scope, PathWriteError, is_admin, expand, normalize, EntryCheck, … (+11)
-utils/tools/env_path_editor/env_path_editor.py  [needs: IPython]  L699-704  EnvPathEditorGUI, show_gui  - Env Path Editor View, check and edit the Windows **User** and **System** PATH…
-utils/tools/hotkey_launcher/_config.py  [stdlib]  L706-717  Binding, Settings, defaults, presets, load, save, … (+3)
-utils/tools/hotkey_launcher/_hotkeys.py  [stdlib]  L719-734  parse_hotkey, format_hotkey, normalize_hotkey, HotkeyRecorder, record_hotkey, HotkeyListener
-utils/tools/hotkey_launcher/_runner.py  [stdlib]  L736-739  run
-utils/tools/hotkey_launcher/hotkey_launcher.py  [needs: IPython]  L741-746  HotkeyLauncherGUI, show_gui  - Hotkey Launcher System-wide keyboard shortcuts that open programs.
-utils/tools/idle_keepalive.py  [stdlib]  L748-755  idle_seconds, nudge, keep_alive, main  - Idle keepalive: stop Windows counting the PC as idle (Teams stays Available, no…
-utils/tools/launcher.py  [needs: IPython]  L757-764  ToolSpec, discover_tools, show_gui  - Find the tools under utils/tools and launch them from one widget (embedded by…
-utils/tools/pdm_file_downloader/__init__.py  [stdlib]  L766-772  pdm_missing, is_markup, download_files  - PDM File Downloader - search a SolidWorks PDM vault by file name and download…
-utils/tools/pdm_file_downloader/pdm_file_downloader.py  [needs: IPython]  L774-779  PdmFileDownloaderGUI, show_gui  - PDM File Downloader Search a SolidWorks PDM vault by item name (several at…
-utils/tools/portable_apps_manager/_catalog.py  [stdlib]  L781-787  CatalogEntry, load_catalog, recipe, save_to_catalog
-utils/tools/portable_apps_manager/_config.py  [stdlib]  L789-807  AppSpec, AppsConfig
-utils/tools/portable_apps_manager/_http.py  [needs: requests, truststore]  L809-812  PrerequisiteError
-utils/tools/portable_apps_manager/_installer.py  [needs: requests]  L814-822  InstallError, Plan
-utils/tools/portable_apps_manager/_manifest.py  [stdlib]  L824-828  Manifest
-utils/tools/portable_apps_manager/_sources.py  [needs: requests]  L830-843  SourceError, parse_repo, match_assets, suggest_name, suggest_pattern, UrlProbe, … (+3)
-utils/tools/portable_apps_manager/_updater.py  [stdlib]  L845-853  ManifestWriteError, check, prepare, finish, untrack, folder_missing
-utils/tools/portable_apps_manager/portable_apps_manager.py  [needs: IPython]  L855-860  PortableAppsGUI, show_gui  - Portable Apps Manager Deploy, track, update and remove portable Windows apps…
-utils/tools/region_setup.py  [needs: PIL, cv2, numpy]  L862-866  RegionSetupTool
-utils/tools/task_scheduler/__init__.py  [stdlib]  L868-873  default_python, add_python_script  - Task Scheduler - add, list, enable / disable, run / stop and remove Windows…
-utils/tools/task_scheduler/_winsched.py  [needs: pythoncom, pywintypes, win32api, win32com]  L875-904  TaskSchedulerError, ask_password, needs_admin, set_notify, result_text, Trigger, … (+18)
-utils/tools/task_scheduler/task_scheduler.py  [needs: IPython]  L906-911  TaskSchedulerGUI, show_gui  - Task Scheduler List, add, enable / disable, run, stop and remove Windows…
-utils/tools/winget_manager/__init__.py  [stdlib]  L913-917  winget_version  - Winget Manager - search, install, update and uninstall packages with winget…
-utils/tools/winget_manager/_inventory.py  [stdlib]  L919-927  Package, enrich, list_installed
-utils/tools/winget_manager/_settings.py  [stdlib]  L929-936  SettingsError, get_downloader, has_backup, set_downloader, revert_settings
-utils/tools/winget_manager/_winget.py  [stdlib]  L938-948  WingetError, SearchResult, run, search, install, upgrade, … (+1)
-utils/tools/winget_manager/winget_manager.py  [needs: IPython]  L950-955  WingetManagerGUI, show_gui  - Winget Manager Search, install, update and uninstall Windows packages with…
+utils/_internal/util_demo.py  [stdlib]  L148-156  resolve_demo_input, call_demo_function, UtilityDemoMixin  - Coerce a single raw user value (from CLI or widget) according to an inp-dict…
+utils/_internal/util_filesystem.py  [stdlib]  L158-181  UtilityFilesystemMixin
+utils/_internal/util_ipython.py  [needs: IPython]  L183-200  UtilityIPythonMixin
+utils/_internal/util_lan_monitor.py  [stdlib]  L202-212  LanMonitorClient, LanMonitorServer
+utils/_internal/util_output.py  [stdlib]  L214-225  TeeStringIO, UtilityOutputMixin
+utils/_internal/util_runtime.py  [needs: gitinfo, requests]  L227-252  UtilityRuntimeMixin
+utils/_internal/util_testing.py  [stdlib]  L254-258  UtilityTestingMixin
+utils/_internal/util_text.py  [stdlib]  L260-280  UtilityTextMixin
+utils/_internal/util_threads.py  [stdlib]  L282-285  UtilityThreadMixin
+utils/_internal/util_time.py  [stdlib]  L287-305  UtilityTimeMixin
+utils/_internal/util_web.py  [needs: IPython, requests, truststore]  L307-326  UtilityWebMixin
+utils/standalone/adb_utils.py  [needs: cv2, numpy]  L328-356  AdbUtils
+utils/standalone/clipboard_utils.py  [needs: pyperclip]  L358-363  Clipboard
+utils/standalone/cryptography_utils.py  [needs: cryptography]  L365-374  Cryptography
+utils/standalone/electronics_utils.py  [needs: eseries]  L376-387  Electronics
+utils/standalone/elevate_utils.py  [needs: pythoncom, pywintypes, win32api, win32com, win32con, win32cred, win32event, win32process]  L389-398  ElevationError, is_admin, current_user, ask_password, params, call  - On-demand elevation: run a batch of a module's own calls in a short-lived…
+utils/standalone/git_actions.py  [stdlib]  L400-420  git_clone_bare, git_fetch, git_fetch_all, git_last_commit_info, git_archive_zip, git_checkout, … (+11)  - Thin subprocess wrappers for driving git as an action against an arbitrary repo…
+utils/standalone/log_actions.py  [stdlib]  L422-434  new_log, latest_log, add_lines, PrintLogger, print_logging_start, print_logging_end, … (+1)  - Generic session-wide print() logging to disk.
+utils/standalone/math_utils.py  [needs: numpy, sympy]  L436-455  IntegerLimits, MathUtils, EquationSolver
+utils/standalone/pdf_utils.py  [needs: pikepdf]  L457-466  PdfUtils
+utils/standalone/playwright_actions.py  [needs: playwright]  L468-475  PlaywrightUtils
+utils/standalone/scrcpy_utils.py  [needs: cv2]  L477-489  find_scrcpy, scrcpy_adb, resolve_adb, ScrcpyCapture, launch_scrcpy  - scrcpy (Android screen mirroring) helpers: find scrcpy and the adb to pair with…
+utils/standalone/selenium_utils.py  [needs: selenium, webdriver_manager]  L491-506  SeleniumUtils
+utils/standalone/slack_utils.py  [needs: slack_sdk]  L508-513  SlackUtils
+utils/standalone/solidworks_pdm_utils.py  [needs: pythoncom, win32com]  L515-532  SolidWorksPDM  - SolidWorks PDM Vault utilities.
+utils/standalone/sql_utils.py  [needs: pandas, pyodbc]  L534-541  SQL
+utils/standalone/sqlite_utils.py  [stdlib]  L543-557  SQLite
+utils/standalone/ui_utils.py  [stdlib]  L559-567  UIUtils
+utils/standalone/widget_utils.py  [needs: IPython, ipywidgets]  L569-601  Widgets, MultiSelectMoveButtons, TabbedTextareaPanel, build_lib_demo_widget, LogPanel, WidgetStdout, … (+1)
+utils/standalone/win_automation_utils.py  [needs: cv2, mss, numpy, pyautogui, pycaw, pygetwindow, pynput, win32gui]  L603-627  WindowSize, WindowPos, MousePos, WindowInfo, WindowManager, InputSimulator
+utils/standalone/win_service_utils.py  [needs: pywintypes, servicemanager, win32api, win32con, win32security, win32service, win32serviceutil]  L629-663  ServiceError, set_notify, ServiceInfo, host_exe, dll_dirs, check_password, … (+17)  - Windows services in Python (pywin32, Windows only): install / uninstall, start…
+utils/tools/env_path_editor/__init__.py  [stdlib]  L665-672  in_path, update_user_path, add_user_path, remove_user_path  - Env Path Editor - view, check and edit the Windows User / System PATH.
+utils/tools/env_path_editor/_winpath.py  [stdlib]  L674-695  Scope, PathWriteError, is_admin, expand, normalize, EntryCheck, … (+11)
+utils/tools/env_path_editor/env_path_editor.py  [needs: IPython]  L697-702  EnvPathEditorGUI, show_gui  - Env Path Editor View, check and edit the Windows **User** and **System** PATH…
+utils/tools/hotkey_launcher/_config.py  [stdlib]  L704-715  Binding, Settings, defaults, presets, load, save, … (+3)
+utils/tools/hotkey_launcher/_hotkeys.py  [stdlib]  L717-732  parse_hotkey, format_hotkey, normalize_hotkey, HotkeyRecorder, record_hotkey, HotkeyListener
+utils/tools/hotkey_launcher/_runner.py  [stdlib]  L734-737  run
+utils/tools/hotkey_launcher/hotkey_launcher.py  [needs: IPython]  L739-744  HotkeyLauncherGUI, show_gui  - Hotkey Launcher System-wide keyboard shortcuts that open programs.
+utils/tools/idle_keepalive.py  [stdlib]  L746-753  idle_seconds, nudge, keep_alive, main  - Idle keepalive: stop Windows counting the PC as idle (Teams stays Available, no…
+utils/tools/launcher.py  [needs: IPython]  L755-762  ToolSpec, discover_tools, show_gui  - Find the tools under utils/tools and launch them from one widget: run this file…
+utils/tools/pdm_file_downloader/__init__.py  [stdlib]  L764-770  pdm_missing, is_markup, download_files  - PDM File Downloader - search a SolidWorks PDM vault by file name and download…
+utils/tools/pdm_file_downloader/pdm_file_downloader.py  [needs: IPython]  L772-777  PdmFileDownloaderGUI, show_gui  - PDM File Downloader Search a SolidWorks PDM vault by item name (several at…
+utils/tools/portable_apps_manager/_catalog.py  [stdlib]  L779-785  CatalogEntry, load_catalog, recipe, save_to_catalog
+utils/tools/portable_apps_manager/_config.py  [stdlib]  L787-805  AppSpec, AppsConfig
+utils/tools/portable_apps_manager/_http.py  [needs: requests, truststore]  L807-810  PrerequisiteError
+utils/tools/portable_apps_manager/_installer.py  [needs: requests]  L812-820  InstallError, Plan
+utils/tools/portable_apps_manager/_manifest.py  [stdlib]  L822-826  Manifest
+utils/tools/portable_apps_manager/_sources.py  [needs: requests]  L828-841  SourceError, parse_repo, match_assets, suggest_name, suggest_pattern, UrlProbe, … (+3)
+utils/tools/portable_apps_manager/_updater.py  [stdlib]  L843-851  ManifestWriteError, check, prepare, finish, untrack, folder_missing
+utils/tools/portable_apps_manager/portable_apps_manager.py  [needs: IPython]  L853-858  PortableAppsGUI, show_gui  - Portable Apps Manager Deploy, track, update and remove portable Windows apps…
+utils/tools/region_setup.py  [needs: PIL, cv2, numpy]  L860-864  RegionSetupTool
+utils/tools/task_scheduler/__init__.py  [stdlib]  L866-871  default_python, add_python_script  - Task Scheduler - add, list, enable / disable, run / stop and remove Windows…
+utils/tools/task_scheduler/_winsched.py  [needs: pythoncom, pywintypes, win32api, win32com]  L873-902  TaskSchedulerError, ask_password, needs_admin, set_notify, result_text, Trigger, … (+18)
+utils/tools/task_scheduler/task_scheduler.py  [needs: IPython]  L904-909  TaskSchedulerGUI, show_gui  - Task Scheduler List, add, enable / disable, run, stop and remove Windows…
+utils/tools/winget_manager/__init__.py  [stdlib]  L911-915  winget_version  - Winget Manager - search, install, update and uninstall packages with winget…
+utils/tools/winget_manager/_inventory.py  [stdlib]  L917-925  Package, enrich, list_installed
+utils/tools/winget_manager/_settings.py  [stdlib]  L927-934  SettingsError, get_downloader, has_backup, set_downloader, revert_settings
+utils/tools/winget_manager/_winget.py  [stdlib]  L936-946  WingetError, SearchResult, run, search, install, upgrade, … (+1)
+utils/tools/winget_manager/winget_manager.py  [needs: IPython]  L948-953  WingetManagerGUI, show_gui  - Winget Manager Search, install, update and uninstall Windows packages with…
 ```
 
 ## utils/utilities.py  [stdlib]
@@ -152,8 +152,7 @@ L3    resolve_demo_input(inp, raw)  - Coerce a single raw user value (from CLI o
 L24   call_demo_function(instance, entry, kwargs)  - Dispatch a lib_demo_params function call using pre-built kwargs.
 L32   class UtilityDemoMixin()
 L33     show_demo_menu(menu_dict, max_columns=8, max_width=80)
-L77     get_demo_desc(menu_dict, key)
-L113    demo(_class)  - Interactive CLI demo of a class from its lib_demo_params (else lib_demo_dict / lib_demo); returns the last…
+L110    demo(_class)  - Interactive CLI demo of a class from its lib_demo_params; returns the last result
 ```
 
 ## utils/_internal/util_filesystem.py  [stdlib]
@@ -328,63 +327,63 @@ L248    display_img(img)  - Display raw image bytes inline in a Jupyter notebook
 
 ## utils/standalone/adb_utils.py  [needs: cv2, numpy]
 ```
-L18   class AdbUtils(adb_path=None)
-L48     get_devices()  - Serials of connected devices in 'device' state (unauthorized / offline ones skipped)
-L59     set_device(serial)  - Send every later adb call to this serial (None: adb's only connected device)
-L73     @staticmethod is_wireless(serial)  - True for a Wi-Fi serial: 'host:port', or an mDNS one ('adb-<id>._adb-tls-connect._tcp').
-L77     connect(address, port=5555, wait=5.0)  - Connect to a device over Wi-Fi; returns its serial ('host:port') once it's usable, else None.
-L99     disconnect(address=None)  - Disconnect a Wi-Fi device ('host:port'), or every Wi-Fi device when None; returns adb's message.
-L103    pair(address, code)  - Android 11+ Wireless debugging: pair with the 'host:port' and 6-digit code from the "Pair device with pairing…
-L113    mdns_services()  - Devices advertised over mDNS: list of (name, service, 'host:port').
-L125    get_wifi_ip()  - The current device's Wi-Fi IPv4 address, or None (Wi-Fi off / not found).
-L133    switch_to_wifi(port=5555)  - Move the current USB device to Wi-Fi: `adb tcpip <port>`, then connect() to its Wi-Fi IP.
-L153    get_hardware_serial()  - The device's own serial (ro.serialno) - the same over USB and Wi-Fi, unlike the adb serial ('host:port' over…
-L165    pick_device(devices=None)  - Choose a device among `devices` (default: get_devices()) and set it as current; returns its serial, or None…
-L190    reconnect_wireless(saved=None)  - Reconnect a Wi-Fi device: `saved` ('host:port', e.g. from your config) first, then each Wireless debugging…
-L212    get_api_level()  - Android SDK level as int (e.g. 34); None if unparsable
-L233    get_current_activity_name()  - Focused 'package/activity' from dumpsys; None if not found (e.g. screen locked)
-L253    get_screen_size()  - (width, height) in px from `wm size`; None if unparsable
-L265    take_screenshot()  - Screen as a BGR numpy image (cv2); None on failure
-L277    save_screenshot(path='screenshot.png')  - take_screenshot + cv2.imwrite(path); returns the image (None on failure)
-L285    tap(x, y, jitter_px=10)  - Tap near (x, y) with a random +-jitter_px offset, clamped to the screen
-L295    tap_in_region(x1, y1, x2, y2, margin=0.25)  - Tap a random point in the box (x1, y1)-(x2, y2), margin (fraction) away from its edges
-L305    tap_in_fraction_region(region, size=None, margin=0.25)  - Tap a random point in a region given as screen fractions (x1, y1, x2, y2), as RegionSetupTool saves them…
-L313    swipe(x1, y1, x2, y2, duration_ms=300)
-L323    list_latest_files(remote_dir, count=1, exclude_exts=None)  - Device paths of the newest count files in remote_dir (ls -t); [] if none or no access
-L335    pull_files(remote_paths, dest_dir, move=False)  - adb pull each path into dest_dir (~ expanded) -> local paths; move=True deletes them on the device
-L351    pull_latest_files(remote_dir, dest_dir='~', count=1, move=False, exclude_exts=None)  - Pull the newest count files of remote_dir -> local paths ([] if none)
-L367    pull_latest_media_files(dest_dir='~', count=1, move=False, dcim_paths=None, photos_only=False)  - Pull the newest count photos / videos from the first common DCIM folder that has any
+L13   class AdbUtils(adb_path=None)
+L43     get_devices()  - Serials of connected devices in 'device' state (unauthorized / offline ones skipped)
+L54     set_device(serial)  - Send every later adb call to this serial (None: adb's only connected device)
+L68     @staticmethod is_wireless(serial)  - True for a Wi-Fi serial: 'host:port', or an mDNS one ('adb-<id>._adb-tls-connect._tcp').
+L72     connect(address, port=5555, wait=5.0)  - Connect to a device over Wi-Fi; returns its serial ('host:port') once it's usable, else None.
+L94     disconnect(address=None)  - Disconnect a Wi-Fi device ('host:port'), or every Wi-Fi device when None; returns adb's message.
+L98     pair(address, code)  - Android 11+ Wireless debugging: pair with the 'host:port' and 6-digit code from the "Pair device with pairing…
+L108    mdns_services()  - Devices advertised over mDNS: list of (name, service, 'host:port').
+L120    get_wifi_ip()  - The current device's Wi-Fi IPv4 address, or None (Wi-Fi off / not found).
+L128    switch_to_wifi(port=5555)  - Move the current USB device to Wi-Fi: `adb tcpip <port>`, then connect() to its Wi-Fi IP.
+L148    get_hardware_serial()  - The device's own serial (ro.serialno) - the same over USB and Wi-Fi, unlike the adb serial ('host:port' over…
+L160    pick_device(devices=None)  - Choose a device among `devices` (default: get_devices()) and set it as current; returns its serial, or None…
+L185    reconnect_wireless(saved=None)  - Reconnect a Wi-Fi device: `saved` ('host:port', e.g. from your config) first, then each Wireless debugging…
+L207    get_api_level()  - Android SDK level as int (e.g. 34); None if unparsable
+L228    get_current_activity_name()  - Focused 'package/activity' from dumpsys; None if not found (e.g. screen locked)
+L248    get_screen_size()  - (width, height) in px from `wm size`; None if unparsable
+L260    take_screenshot()  - Screen as a BGR numpy image (cv2); None on failure
+L272    save_screenshot(path='screenshot.png')  - take_screenshot + cv2.imwrite(path); returns the image (None on failure)
+L280    tap(x, y, jitter_px=10)  - Tap near (x, y) with a random +-jitter_px offset, clamped to the screen
+L290    tap_in_region(x1, y1, x2, y2, margin=0.25)  - Tap a random point in the box (x1, y1)-(x2, y2), margin (fraction) away from its edges
+L300    tap_in_fraction_region(region, size=None, margin=0.25)  - Tap a random point in a region given as screen fractions (x1, y1, x2, y2), as RegionSetupTool saves them…
+L308    swipe(x1, y1, x2, y2, duration_ms=300)
+L318    list_latest_files(remote_dir, count=1, exclude_exts=None)  - Device paths of the newest count files in remote_dir (ls -t); [] if none or no access
+L330    pull_files(remote_paths, dest_dir, move=False)  - adb pull each path into dest_dir (~ expanded) -> local paths; move=True deletes them on the device
+L346    pull_latest_files(remote_dir, dest_dir='~', count=1, move=False, exclude_exts=None)  - Pull the newest count files of remote_dir -> local paths ([] if none)
+L362    pull_latest_media_files(dest_dir='~', count=1, move=False, dcim_paths=None, photos_only=False)  - Pull the newest count photos / videos from the first common DCIM folder that has any
 ```
 
 ## utils/standalone/clipboard_utils.py  [needs: pyperclip]
 ```
-L11   class Clipboard()
-L22     copy(text) -> None  - Copy text to the system clipboard.
-L27     paste() -> str  - Return the current clipboard contents.
+L6    class Clipboard()
+L17     copy(text) -> None  - Copy text to the system clipboard.
+L22     paste() -> str  - Return the current clipboard contents.
 ```
 
 ## utils/standalone/cryptography_utils.py  [needs: cryptography]
 ```
-L15   class Cryptography()
-L31     derive_key(password, salt=None, length=32, iterations=480000) -> tuple[str, str]  - Derive a Fernet-compatible key from a password using PBKDF2-SHA256.
-L43     encrypt(key, message) -> str  - Encrypt a plaintext message with the given Fernet key; returns base64 ciphertext string.
-L49     decrypt(key, message) -> str  - Decrypt a base64 ciphertext string or bytes with the given Fernet key; returns plaintext or '' on failure.
-L60     encrypt_with_password(password, message) -> str  - Encrypt with a password directly; returns 'salt_hex:fernet_token' as one paste-able string.
-L66     decrypt_with_password(password, blob) -> str  - Reverse of encrypt_with_password(); returns '' on wrong password or corrupt input (same failure convention as…
-L74     get_hash(message, method='md5') -> str  - Return a hex digest of a string using any algorithm supported by hashlib.
+L10   class Cryptography()
+L26     derive_key(password, salt=None, length=32, iterations=480000) -> tuple[str, str]  - Derive a Fernet-compatible key from a password using PBKDF2-SHA256.
+L38     encrypt(key, message) -> str  - Encrypt a plaintext message with the given Fernet key; returns base64 ciphertext string.
+L44     decrypt(key, message) -> str  - Decrypt a base64 ciphertext string or bytes with the given Fernet key; returns plaintext or '' on failure.
+L55     encrypt_with_password(password, message) -> str  - Encrypt with a password directly; returns 'salt_hex:fernet_token' as one paste-able string.
+L61     decrypt_with_password(password, blob) -> str  - Reverse of encrypt_with_password(); returns '' on wrong password or corrupt input (same failure convention as…
+L69     get_hash(message, method='md5') -> str  - Return a hex digest of a string using any algorithm supported by hashlib.
 ```
 
 ## utils/standalone/electronics_utils.py  [needs: eseries]
 ```
-L12   class Electronics()
-L34     calculate_max_value(val, tol=0.01, ppm=0, deltaT=0)  - Calculate the maximum value of a component given its nominal value, tolerance, ppm (temperature coefficient)…
-L38     calculate_min_value(val, tol=0.01, ppm=0, deltaT=0)  - Calculate the minimum value of a component given its nominal value, tolerance, ppm (temperature coefficient)…
-L42     calculate_min_max_value(val, tol=0.01, ppm=0, deltaT=0)  - Calculate the minimum and maximum values of a component given its nominal value, tolerance, ppm (temperature…
-L48     get_standard_resistor_value(series, min_val=100, max_val=1000, exclusive_stop=True)  - Return the value of standard resistor values for specified series, between the given range, using eseries…
-L56     r_para(resistances)  - calculate parallel resistance, r_parallel = 1 / (1/r1 + 1/r2 + 1/r3 + ...)
-L60     inverting_opamp_gain(Rf, Rin)  - calculate inverting op-amp gain, gain = -Rf / Rin
-L64     non_inverting_opamp_gain(Rf, Rin)  - calculate non-inverting op-amp gain, gain = 1 + Rf / Rin
-L68     voltage_divider(Vin=None, R1=None, R2=None, Vout=None)  - calculate the voltage divider output voltage, Vout = Vin * R2 / (R1 + R2)
+L7    class Electronics()
+L29     calculate_max_value(val, tol=0.01, ppm=0, deltaT=0)  - Calculate the maximum value of a component given its nominal value, tolerance, ppm (temperature coefficient)…
+L33     calculate_min_value(val, tol=0.01, ppm=0, deltaT=0)  - Calculate the minimum value of a component given its nominal value, tolerance, ppm (temperature coefficient)…
+L37     calculate_min_max_value(val, tol=0.01, ppm=0, deltaT=0)  - Calculate the minimum and maximum values of a component given its nominal value, tolerance, ppm (temperature…
+L43     get_standard_resistor_value(series, min_val=100, max_val=1000, exclusive_stop=True)  - Return the value of standard resistor values for specified series, between the given range, using eseries…
+L51     r_para(resistances)  - calculate parallel resistance, r_parallel = 1 / (1/r1 + 1/r2 + 1/r3 + ...)
+L55     inverting_opamp_gain(Rf, Rin)  - calculate inverting op-amp gain, gain = -Rf / Rin
+L59     non_inverting_opamp_gain(Rf, Rin)  - calculate non-inverting op-amp gain, gain = 1 + Rf / Rin
+L63     voltage_divider(Vin=None, R1=None, R2=None, Vout=None)  - calculate the voltage divider output voltage, Vout = Vin * R2 / (R1 + R2)
 ```
 
 ## utils/standalone/elevate_utils.py  [needs: pythoncom, pywintypes, win32api, win32com, win32con, win32cred, win32event, win32process]
@@ -436,109 +435,109 @@ L263  log_demo()  - Demonstrate print logging: start a session, print some lines
 
 ## utils/standalone/math_utils.py  [needs: numpy, sympy]
 ```
-L14   class IntegerLimits()  - C-style integer limits for common fixed-width types.
-L45   class MathUtils()
-L61     random_integer(start=0, end=100)  - Random int in start..end, end included
-L66     random_float(start=0, end=100)
-L71     deg_to_rad(degree)
-L74     rad_to_deg(rad)
-L78     clip(val, clip_low=None, clip_high=None)  - np.clip: also works on arrays; None leaves that side unbounded
-L87     calc_relative_error(ref, val)  - (val - ref) / ref as a fraction (not %); nan if ref is 0
-L93     is_within_limits(measurement, llim, ulim)  - llim <= measurement <= ulim (inclusive)
-L106    interpolate(value, source_range, target_range, extrapolate=True)  - Linear interpolation & extrapolation Example: interpolate(12, [4, 20], [0, 100]) returns 50 (mA to %)…
-L116    polyfit(known_x, known_y, degree, prevent_overfit=True)  - Fit polynomial coefficients; optionally cap degree to len(points)-1.
-L126    trend(known_x, known_y, x, degree=1, extrapolate=True, prevent_overfit=True) -> float  - Polynomial regression; degree=1 delegates to interpolate() for accuracy
-L136    find_best_combo_sum(numbers, target_sum, max_len=None, allow_exceed=True) -> tuple  - Find the combination of numbers whose sum is closest to target_sum
-L152    print_data_stats(read_count, callback, x_min=np.inf, x_max=-np.inf, interval_s=0, calc_stdev=False)  - Call callback() read_count times, printing running n / min / max / avg (/ stdev) on one line
-L259  class EquationSolver(equation_str)  - Solve equations with one unknown variable
-L279    extract_symbols(equation_str)
-L285    solve(**kwargs)  - Give every variable but one as keyword args -> the remaining one's value (first sympy solution)
+L9    class IntegerLimits()  - C-style integer limits for common fixed-width types.
+L40   class MathUtils()
+L56     random_integer(start=0, end=100)  - Random int in start..end, end included
+L61     random_float(start=0, end=100)
+L66     deg_to_rad(degree)
+L69     rad_to_deg(rad)
+L73     clip(val, clip_low=None, clip_high=None)  - np.clip: also works on arrays; None leaves that side unbounded
+L82     calc_relative_error(ref, val)  - (val - ref) / ref as a fraction (not %); nan if ref is 0
+L88     is_within_limits(measurement, llim, ulim)  - llim <= measurement <= ulim (inclusive)
+L101    interpolate(value, source_range, target_range, extrapolate=True)  - Linear interpolation & extrapolation Example: interpolate(12, [4, 20], [0, 100]) returns 50 (mA to %)…
+L111    polyfit(known_x, known_y, degree, prevent_overfit=True)  - Fit polynomial coefficients; optionally cap degree to len(points)-1.
+L121    trend(known_x, known_y, x, degree=1, extrapolate=True, prevent_overfit=True) -> float  - Polynomial regression; degree=1 delegates to interpolate() for accuracy
+L131    find_best_combo_sum(numbers, target_sum, max_len=None, allow_exceed=True) -> tuple  - Find the combination of numbers whose sum is closest to target_sum
+L147    print_data_stats(read_count, callback, x_min=np.inf, x_max=-np.inf, interval_s=0, calc_stdev=False)  - Call callback() read_count times, printing running n / min / max / avg (/ stdev) on one line
+L254  class EquationSolver(equation_str)  - Solve equations with one unknown variable
+L274    extract_symbols(equation_str)
+L280    solve(**kwargs)  - Give every variable but one as keyword args -> the remaining one's value (first sympy solution)
 ```
 
 ## utils/standalone/pdf_utils.py  [needs: pikepdf]
 ```
-L12   class PdfUtils()
-L23     is_encrypted(file)  - check if pdf is password protected
-L32     open(file)  - open pdf if not password protected
-L48     decrypt(file=None, password=None, output=None, replace_original=False, ui=False)  - decrypt pdf
-L101    encrypt(file=None, password=None, output=None, ui=False) -> None  - Encrypt a PDF with the given password; saves to output path or <basename>_encrypted.pdf.
-L142    merge_files(files=None, dir_path=None, output=None, ui=False) -> None  - Merge a list of PDF files or all PDFs in a directory (non-recursive) into output.
-L196    split(file=None, output_dir=None, pages=None, ui=False) -> None  - Split PDF(s) into per-page files, or extract specific pages into one file if pages spec is given.
+L7    class PdfUtils()
+L18     is_encrypted(file)  - check if pdf is password protected
+L27     open(file)  - open pdf if not password protected
+L43     decrypt(file=None, password=None, output=None, replace_original=False, ui=False)  - decrypt pdf
+L96     encrypt(file=None, password=None, output=None, ui=False) -> None  - Encrypt a PDF with the given password; saves to output path or <basename>_encrypted.pdf.
+L137    merge_files(files=None, dir_path=None, output=None, ui=False) -> None  - Merge a list of PDF files or all PDFs in a directory (non-recursive) into output.
+L191    split(file=None, output_dir=None, pages=None, ui=False) -> None  - Split PDF(s) into per-page files, or extract specific pages into one file if pages spec is given.
 ```
 
 ## utils/standalone/playwright_actions.py  [needs: playwright]
 ```
-L17   class PlaywrightUtils()  - Thin bootstrap around Playwright's sync API.
-L44     new_browser(headless=True, persistent=True, user_data_dir=None, cdp_port=None, viewport=None, channel=None)  - persistent=True runs a real on-disk browser profile (needed for sites relying on native Windows SSO -…
-L80     close_browser()  - Close the browser and Playwright, and delete the temporary profile folder if one was made
-L92     dismiss_modal_button(button_name, timeout=8000)  - Repeatedly click a named button (e.g. a modal's close/dismiss control) until no matching button is left…
-L123    click_dismissing_modals(locator, dismiss_button_names=('Close', 'Later'), attempts=4, click_timeout=8000)  - Click a locator that's occasionally covered by a modal, re-dismissing (trying each of dismiss_button_names)…
+L12   class PlaywrightUtils()  - Thin bootstrap around Playwright's sync API.
+L39     new_browser(headless=True, persistent=True, user_data_dir=None, cdp_port=None, viewport=None, channel=None)  - persistent=True runs a real on-disk browser profile (needed for sites relying on native Windows SSO -…
+L75     close_browser()  - Close the browser and Playwright, and delete the temporary profile folder if one was made
+L87     dismiss_modal_button(button_name, timeout=8000)  - Repeatedly click a named button (e.g. a modal's close/dismiss control) until no matching button is left…
+L118    click_dismissing_modals(locator, dismiss_button_names=('Close', 'Later'), attempts=4, click_timeout=8000)  - Click a locator that's occasionally covered by a modal, re-dismissing (trying each of dismiss_button_names)…
 ```
 
 ## utils/standalone/scrcpy_utils.py  [needs: cv2]
 scrcpy (Android screen mirroring) helpers: find scrcpy and the adb to pair with it, launch or attach to its window, and grab frames from that window - a fast alternative to `adb screencap`.
 ```
-L33   find_scrcpy(exe=None) -> str | None  - Full path of scrcpy: `exe` if it exists (a file, or a folder holding scrcpy), else `scrcpy` on PATH.
-L49   scrcpy_adb(scrcpy_exe=None) -> str | None  - The adb bundled next to scrcpy (the Windows release ships one), or None.
-L61   resolve_adb(adb_path=None, scrcpy_exe=None) -> str  - The adb to use: `adb_path` if given (always wins) > the adb bundled with scrcpy > 'adb' on PATH.
-L77   class ScrcpyCapture(window_title='scrcpy', process=None)  - Grabs frames from a scrcpy mirror window via mss; drop-in for AdbUtils.take_screenshot().
-L90     launched_by_us -> bool  (property)  - True if launch_scrcpy started this scrcpy (stop() will close it).
-L100    is_running() -> bool  - True if the scrcpy window is open.
-L104    stop() -> None  - Close scrcpy if we launched it; no-op for a window that was already open.
-L110    take_screenshot()  - BGR numpy array of the window's client area, or None if the window isn't found.
-L118  launch_scrcpy(window_title='scrcpy', exe=None, serial=None, adb_path=None, video_bitrate='16M', extra_args=None, launch_timeout=10.0, settle=2.0) -> ScrcpyCapture  - Attach to the scrcpy window titled `window_title`, or launch scrcpy with that title; returns a ScrcpyCapture.
+L29   find_scrcpy(exe=None) -> str | None  - Full path of scrcpy: `exe` if it exists (a file, or a folder holding scrcpy), else `scrcpy` on PATH.
+L45   scrcpy_adb(scrcpy_exe=None) -> str | None  - The adb bundled next to scrcpy (the Windows release ships one), or None.
+L57   resolve_adb(adb_path=None, scrcpy_exe=None) -> str  - The adb to use: `adb_path` if given (always wins) > the adb bundled with scrcpy > 'adb' on PATH.
+L73   class ScrcpyCapture(window_title='scrcpy', process=None)  - Grabs frames from a scrcpy mirror window via mss; drop-in for AdbUtils.take_screenshot().
+L86     launched_by_us -> bool  (property)  - True if launch_scrcpy started this scrcpy (stop() will close it).
+L96     is_running() -> bool  - True if the scrcpy window is open.
+L100    stop() -> None  - Close scrcpy if we launched it; no-op for a window that was already open.
+L106    take_screenshot()  - BGR numpy array of the window's client area, or None if the window isn't found.
+L114  launch_scrcpy(window_title='scrcpy', exe=None, serial=None, adb_path=None, video_bitrate='16M', extra_args=None, launch_timeout=10.0, settle=2.0) -> ScrcpyCapture  - Attach to the scrcpy window titled `window_title`, or launch scrcpy with that title; returns a ScrcpyCapture.
 ```
 
 ## utils/standalone/selenium_utils.py  [needs: selenium, webdriver_manager]
 ```
-L14   class SeleniumUtils()
-L52     new_driver(headless=False, auto_install_driver=False, socks5_proxy=None)  - Chrome WebDriver (downloads to ~/Downloads, PDFs saved not opened), set as self.driver; None on error
-L87     open_url(site_url, driver=None)
-L90     quit_driver(driver=None)
-L99     wait(wait_s, driver=None)  - Plain sleep (utils.sleep), not a WebDriver wait
-L127    css_element_click(selector, locator_type=None, driver=None)  - Click via JavaScript (works on covered / off-screen elements); default locator: self.default_locator
-L132    css_element_text(selector, locator_type=None, driver=None)
-L137    css_element_field_entry(selector, value, locator_type=None, driver=None)  - Clear the field, then type value
-L144    css_element(selector, locator_type=None, driver=None)  - find_element, or None if not found
-L154    wait_css_element(selector, timeout, locator_type=None, driver=None)  - def css_element_present(selector): return len(driver.find_elements(By.CSS_SELECTOR, selector)) > 0 TODO need…
-L162    wait_for_page_load(driver=None)  - TODO need more testing
-L169    wait_till_clickable(selector, timeout, locator_type=None, driver=None)  - TODO need more testing
-L173    wait_till_text_matched(selector, text_to_match, timeout, driver=None)  - TODO need more testing
+L9    class SeleniumUtils()
+L47     new_driver(headless=False, auto_install_driver=False, socks5_proxy=None)  - Chrome WebDriver (downloads to ~/Downloads, PDFs saved not opened), set as self.driver; None on error
+L82     open_url(site_url, driver=None)
+L85     quit_driver(driver=None)
+L94     wait(wait_s, driver=None)  - Plain sleep (utils.sleep), not a WebDriver wait
+L122    css_element_click(selector, locator_type=None, driver=None)  - Click via JavaScript (works on covered / off-screen elements); default locator: self.default_locator
+L127    css_element_text(selector, locator_type=None, driver=None)
+L132    css_element_field_entry(selector, value, locator_type=None, driver=None)  - Clear the field, then type value
+L139    css_element(selector, locator_type=None, driver=None)  - find_element, or None if not found
+L149    wait_css_element(selector, timeout, locator_type=None, driver=None)  - def css_element_present(selector): return len(driver.find_elements(By.CSS_SELECTOR, selector)) > 0 TODO need…
+L157    wait_for_page_load(driver=None)  - TODO need more testing
+L164    wait_till_clickable(selector, timeout, locator_type=None, driver=None)  - TODO need more testing
+L168    wait_till_text_matched(selector, text_to_match, timeout, driver=None)  - TODO need more testing
 ```
 
 ## utils/standalone/slack_utils.py  [needs: slack_sdk]
 ```
-L15   class SlackUtils()
-L30     connect(token) -> None  - Connect using a Slack API token; stores the WebClient for subsequent calls.
-L36     send_message(channel='general', text='') -> bool  - Send a plain-text message to a channel; channel must include the # prefix.
+L10   class SlackUtils()
+L25     connect(token) -> None  - Connect using a Slack API token; stores the WebClient for subsequent calls.
+L31     send_message(channel='general', text='') -> bool  - Send a plain-text message to a channel; channel must include the # prefix.
 ```
 
 ## utils/standalone/solidworks_pdm_utils.py  [needs: pythoncom, win32com]
 SolidWorks PDM Vault utilities.
 ```
-L87   class SolidWorksPDM(vault_name='PDM Vault')  - Wrapper around the SolidWorks PDM COM API (IEdmVault5+).
-L123    connect() -> bool  - Connect to the PDM vault using cached Windows credentials.
-L144    disconnect() -> bool  - Release the PDM COM connection.
-L165    root_folder() -> str  - Local path of the vault's root folder (the vault view), e.g. ``r'C:\PDM Vault'``.
-L174    list_dir(path) -> dict  - List files and sub-folders inside a vault directory.
-L201    search_files(root_path, name_patterns, details=False) -> list  - Server-side filename search under a vault folder (recursive).
-L255    get_file_info(path) -> dict  - Return metadata for a single vault file.
-L298    download_file(src_path, dest_folder, dest_name=None, version=None) -> str  - Download a copy of a vault file to a local folder (no checkout).
-L371    list_variable_names(force_refresh=False) -> list  - Return all data card variable names defined in the vault.
-L402    get_file_variables(path, var_names=None, config='', skip_empty=True) -> dict  - Return PDM data card variable values for a file.
-L456    checkout(path) -> None  - Check out a file. No-op if already checked out.
-L465    checkin(path, comment='') -> None  - Check in a file. No-op if already checked in.
-L474    undo_checkout(path) -> None  - Revert a checkout without saving changes.
-L570    demo_download_file(src_path, dest_folder, append_rev_as_suffix=True) -> str  - Download a vault file, optionally appending the PDM revision as a filename suffix.
+L83   class SolidWorksPDM(vault_name='PDM Vault')  - Wrapper around the SolidWorks PDM COM API (IEdmVault5+).
+L119    connect() -> bool  - Connect to the PDM vault using cached Windows credentials.
+L140    disconnect() -> bool  - Release the PDM COM connection.
+L161    root_folder() -> str  - Local path of the vault's root folder (the vault view), e.g. ``r'C:\PDM Vault'``.
+L170    list_dir(path) -> dict  - List files and sub-folders inside a vault directory.
+L197    search_files(root_path, name_patterns, details=False) -> list  - Server-side filename search under a vault folder (recursive).
+L251    get_file_info(path) -> dict  - Return metadata for a single vault file.
+L294    download_file(src_path, dest_folder, dest_name=None, version=None) -> str  - Download a copy of a vault file to a local folder (no checkout).
+L367    list_variable_names(force_refresh=False) -> list  - Return all data card variable names defined in the vault.
+L398    get_file_variables(path, var_names=None, config='', skip_empty=True) -> dict  - Return PDM data card variable values for a file.
+L452    checkout(path) -> None  - Check out a file. No-op if already checked out.
+L461    checkin(path, comment='') -> None  - Check in a file. No-op if already checked in.
+L470    undo_checkout(path) -> None  - Revert a checkout without saving changes.
+L566    demo_download_file(src_path, dest_folder, append_rev_as_suffix=True) -> str  - Download a vault file, optionally appending the PDM revision as a filename suffix.
 ```
 
 ## utils/standalone/sql_utils.py  [needs: pandas, pyodbc]
 ```
-L15   class SQL(*args, **kwargs)  - Mixin class for database-related utility functions.
-L65     db_connect(server, database, username=None, password=None, driver=…) -> 'pyodbc.Connection'  - Connect to a SQL Server database.
-L107    db_close(conn) -> None  - Close a database connection.
-L116    db_query(conn, sql, params=None, as_dataframe=True)  - Execute a SQL query and return the results.
-L150    db_execute(conn, sql, params=None, commit=True) -> int  - Execute a non-query SQL statement (INSERT / UPDATE / DELETE / DDL).
+L10   class SQL(*args, **kwargs)  - Mixin class for database-related utility functions.
+L60     db_connect(server, database, username=None, password=None, driver=…) -> 'pyodbc.Connection'  - Connect to a SQL Server database.
+L102    db_close(conn) -> None  - Close a database connection.
+L111    db_query(conn, sql, params=None, as_dataframe=True)  - Execute a SQL query and return the results.
+L145    db_execute(conn, sql, params=None, commit=True) -> int  - Execute a non-query SQL statement (INSERT / UPDATE / DELETE / DDL).
 ```
 
 ## utils/standalone/sqlite_utils.py  [stdlib]
@@ -559,73 +558,72 @@ L325    query(conn, query_string) -> list  - Run any SQL and fetchall(); no para
 
 ## utils/standalone/ui_utils.py  [stdlib]
 ```
-L107  class UIUtils()  - Tkinter-based GUI dialogs for file selection and password prompts.
-L111    open_filedialog(allow_multiple=False, filetypes=(('All files', '*.*'),)) -> str | tuple[str, ...]  - Open a file-picker dialog; returns path string or tuple of strings when allow_multiple=True.
-L122    save_as_filedialog(filetypes=(('All files', '*.*'),), initialfile='') -> str  - Open a save-as dialog; returns the chosen path string, or '' if cancelled.
-L131    prompt_user_input(input_type='string', prompt_msg='') -> str | int | float | None  - Prompt for a typed value via a GUI dialog; returns converted value or None if cancelled.
-L146    prompt_user_password(min_password_len=8) -> str | None  - Prompt for a password via a GUI dialog; returns password string or None if too short / cancelled.
-L155    prompt_user_password_twice_matching(min_password_len=8) -> str | None  - Prompt for a password twice; returns password only if both entries match and meet length.
+L102  class UIUtils()  - Tkinter-based GUI dialogs for file selection and password prompts.
+L106    open_filedialog(allow_multiple=False, filetypes=(('All files', '*.*'),)) -> str | tuple[str, ...]  - Open a file-picker dialog; returns path string or tuple of strings when allow_multiple=True.
+L117    save_as_filedialog(filetypes=(('All files', '*.*'),), initialfile='') -> str  - Open a save-as dialog; returns the chosen path string, or '' if cancelled.
+L126    prompt_user_input(input_type='string', prompt_msg='') -> str | int | float | None  - Prompt for a typed value via a GUI dialog; returns converted value or None if cancelled.
+L141    prompt_user_password(min_password_len=8) -> str | None  - Prompt for a password via a GUI dialog; returns password string or None if too short / cancelled.
+L150    prompt_user_password_twice_matching(min_password_len=8) -> str | None  - Prompt for a password twice; returns password only if both entries match and meet length.
 ```
 
 ## utils/standalone/widget_utils.py  [needs: IPython, ipywidgets]
 ```
 L12   class Widgets()
-L28     demo()
-L31     default_cb(sender=None)
-L34     enable_widget_group(widget_array)
-L38     disable_widget_group(widget_array)
-L43     print_to_output(output_widget, msg, append=False)  - Show msg in an Output widget (str as text, else rich display); clears it first unless append
-L136  class MultiSelectMoveButtons(select_L_onchange_cb=None, select_R_onchange_cb=None, R_options_onchange_cb=None, sanitize_cb=None, show=False)  - widget class that contains two multi-select widgets, and buttons to move items between the two widgets, move…
-L179    add(sender)
-L187    remove(sender)
-L191    move_up(sender)
-L204    move_down(sender)
-L217    sort_select_R(sender)
-L219    clear_select_R(sender)
-L223  class TabbedTextareaPanel(w, tab_titles='Text', min_width='300px')  - A Tab widget containing one scrollable Textarea per tab.
-L337  build_lib_demo_widget(instance, lib_demo_params, extra_tabs=None, title=None, no_interface_wrap=True)  - Build a Jupyter widget GUI driven by a lib_demo_params list.
-L764  class LogPanel(w=None, min_interval=0.15, max_lines=3000, height_lines=15)  - Terminal-like log for an ipywidgets UI: one scroll box, new lines appended at the bottom.
-L831    section(title)  - A header line for an action.
-L836    end()  - The action is finished: clears the progress line.
-L842    log(msg, color=None)
-L845    step(title)
-L850    line(text)  - Raw command output, indented.
-L854    progress(text)
-L859    step_done(status, color=None, ok=True)
-L863    clear()
-L913  class WidgetStdout(output_widget)  - File-like stdout replacement that writes directly to an ipywidgets widget.
-L943    write(s)
-L951    flush()
-L954    isatty()
-L959  class FileBrowser(start=None, patterns=('*',), on_pick=None, home=None, home_label='Home', skip_dirs=SKIP_DIRS, show_hidden=False, rows=10, …)  - Pick a file by browsing folders, in plain ipywidgets (no extra package).
-L1028   browse_to(folder)  - Show `folder`'s subfolders and matching files (ValueError if it isn't a folder or can't be read).
-L1054   clear_selection()  - Forget the picked file and unselect the list (the folder stays).
+L28     default_cb(sender=None)
+L31     enable_widget_group(widget_array)
+L35     disable_widget_group(widget_array)
+L40     print_to_output(output_widget, msg, append=False)  - Show msg in an Output widget (str as text, else rich display); clears it first unless append
+L133  class MultiSelectMoveButtons(select_L_onchange_cb=None, select_R_onchange_cb=None, R_options_onchange_cb=None, sanitize_cb=None, show=False)  - widget class that contains two multi-select widgets, and buttons to move items between the two widgets, move…
+L176    add(sender)
+L184    remove(sender)
+L188    move_up(sender)
+L201    move_down(sender)
+L214    sort_select_R(sender)
+L216    clear_select_R(sender)
+L220  class TabbedTextareaPanel(w, tab_titles='Text', min_width='300px')  - A Tab widget containing one scrollable Textarea per tab.
+L334  build_lib_demo_widget(instance, lib_demo_params, extra_tabs=None, title=None, no_interface_wrap=True)  - Build a Jupyter widget GUI driven by a lib_demo_params list.
+L761  class LogPanel(w=None, min_interval=0.15, max_lines=3000, height_lines=15)  - Terminal-like log for an ipywidgets UI: one scroll box, new lines appended at the bottom.
+L828    section(title)  - A header line for an action.
+L833    end()  - The action is finished: clears the progress line.
+L839    log(msg, color=None)
+L842    step(title)
+L847    line(text)  - Raw command output, indented.
+L851    progress(text)
+L856    step_done(status, color=None, ok=True)
+L860    clear()
+L910  class WidgetStdout(output_widget)  - File-like stdout replacement that writes directly to an ipywidgets widget.
+L940    write(s)
+L948    flush()
+L951    isatty()
+L956  class FileBrowser(start=None, patterns=('*',), on_pick=None, home=None, home_label='Home', skip_dirs=SKIP_DIRS, show_hidden=False, rows=10, …)  - Pick a file by browsing folders, in plain ipywidgets (no extra package).
+L1025   browse_to(folder)  - Show `folder`'s subfolders and matching files (ValueError if it isn't a folder or can't be read).
+L1051   clear_selection()  - Forget the picked file and unselect the list (the folder stays).
 ```
 
 ## utils/standalone/win_automation_utils.py  [needs: cv2, mss, numpy, pyautogui, pycaw, pygetwindow, pynput, win32gui]
 ```
-L24   dataclass WindowSize(width, height)
-L30   dataclass WindowPos(left, top, width, height)  - Unified window position (left, top, width, height).
-L37   dataclass MousePos(x, y)
-L42   dataclass WindowInfo(handle, title)
-L47   class WindowManager()  - Windows GUI automation: screen, window, and audio control.
-L72     get_screen_size() -> WindowSize  - Return the screen resolution.
-L77     get_foreground_window_handle() -> int  - Return the handle of the currently focused window.
-L81     get_foreground_window_title() -> str  - Return the title of the currently focused window.
-L85     focus_window(handle) -> None  - Bring the window with the given handle to the foreground.
-L92     get_all_windows() -> list[WindowInfo]  - Return all visible windows as a list of WindowInfo.
-L103    get_all_window_titles() -> list[str]  - Return sorted list of all visible window titles.
-L112    get_window_pos(name, handle=0) -> WindowPos | None  - Position of the window with exactly this title (handle picks among duplicates); None if not found
-L141    declare_dpi_aware() -> None  - Set Windows process DPI awareness to per-monitor mode.
-L144    capture_window(title) -> 'np.ndarray | None'  - Capture a window's client area (excludes title bar and window borders) and return a BGR numpy array…
-L208    get_system_volume() -> float  - Return the current master volume level (0.0 – 1.0).
-L212    set_system_volume(volume) -> None  - Set the master volume level (0.0 – 1.0).
-L217  class InputSimulator(win_manager=None)  - Mouse movement and click simulation with optional input blocking.
-L241    get_mouse_pos() -> MousePos  - Return the current mouse cursor position.
-L246    block_input() -> None  - Block all keyboard and mouse input (Windows only).
-L250    allow_input() -> None  - Re-enable keyboard and mouse input (Windows only).
-L254    mouse_move(pos) -> None  - Move the mouse cursor to the given position.
-L279    mouse_click(pos, delay_s_during=0.01, delay_s_after=0.01, target_window_handle=0, blocking=True, restore_pos=True, restore_focus=True) -> None  - Perform a left mouse click at pos with optional blocking and focus/position restore.
+L19   dataclass WindowSize(width, height)
+L25   dataclass WindowPos(left, top, width, height)  - Unified window position (left, top, width, height).
+L32   dataclass MousePos(x, y)
+L37   dataclass WindowInfo(handle, title)
+L42   class WindowManager()  - Windows GUI automation: screen, window, and audio control.
+L67     get_screen_size() -> WindowSize  - Return the screen resolution.
+L72     get_foreground_window_handle() -> int  - Return the handle of the currently focused window.
+L76     get_foreground_window_title() -> str  - Return the title of the currently focused window.
+L80     focus_window(handle) -> None  - Bring the window with the given handle to the foreground.
+L87     get_all_windows() -> list[WindowInfo]  - Return all visible windows as a list of WindowInfo.
+L98     get_all_window_titles() -> list[str]  - Return sorted list of all visible window titles.
+L107    get_window_pos(name, handle=0) -> WindowPos | None  - Position of the window with exactly this title (handle picks among duplicates); None if not found
+L136    declare_dpi_aware() -> None  - Set Windows process DPI awareness to per-monitor mode.
+L139    capture_window(title) -> 'np.ndarray | None'  - Capture a window's client area (excludes title bar and window borders) and return a BGR numpy array…
+L203    get_system_volume() -> float  - Return the current master volume level (0.0 – 1.0).
+L207    set_system_volume(volume) -> None  - Set the master volume level (0.0 – 1.0).
+L212  class InputSimulator(win_manager=None)  - Mouse movement and click simulation with optional input blocking.
+L236    get_mouse_pos() -> MousePos  - Return the current mouse cursor position.
+L241    block_input() -> None  - Block all keyboard and mouse input (Windows only).
+L245    allow_input() -> None  - Re-enable keyboard and mouse input (Windows only).
+L249    mouse_move(pos) -> None  - Move the mouse cursor to the given position.
+L274    mouse_click(pos, delay_s_during=0.01, delay_s_after=0.01, target_window_handle=0, blocking=True, restore_pos=True, restore_focus=True) -> None  - Perform a left mouse click at pos with optional blocking and focus/position restore.
 ```
 
 ## utils/standalone/win_service_utils.py  [needs: pywintypes, servicemanager, win32api, win32con, win32security, win32service, win32serviceutil]
@@ -755,12 +753,12 @@ L109  main() -> int
 ```
 
 ## utils/tools/launcher.py  [needs: IPython]
-Find the tools under utils/tools and launch them from one widget (embedded by another project's tools_launcher.py).
+Find the tools under utils/tools and launch them from one widget: run this file as a notebook, or embed show_gui().
 ```
-L29   dataclass ToolSpec(name, entry, description='', order=DEFAULT_ORDER, folder='', error='')
-L37     load()  - Import the tool's module and call its entry function; returns what it returns (normally a widget).
-L53   discover_tools(package='utils.tools') -> list[ToolSpec]  - Every subfolder of `package` with a tool.toml, sorted by (order, name).
-L71   show_gui(package='utils.tools')  - One button per discovered tool; a click loads the tool below (once) and shows / hides it.
+L32   dataclass ToolSpec(name, entry, description='', order=DEFAULT_ORDER, folder='', error='')
+L40     load()  - Import the tool's module and call its entry function; returns what it returns (normally a widget).
+L56   discover_tools(package='utils.tools') -> list[ToolSpec]  - Every subfolder of `package` with a tool.toml, sorted by (order, name).
+L74   show_gui(package='utils.tools')  - One button per discovered tool; a click loads the tool below (once) and shows / hides it.
 ```
 
 ## utils/tools/pdm_file_downloader/__init__.py  [stdlib]
@@ -861,8 +859,8 @@ L846  show_gui(root=DEFAULT_ROOT)  - Build the updater UI and return its top-lev
 
 ## utils/tools/region_setup.py  [needs: PIL, cv2, numpy]
 ```
-L19   class RegionSetupTool(region_names, adb=None, screenshot=None)  - Interactive GUI for defining named screen regions on an Android device screenshot.
-L75     run(config_path=None)  - Open the GUI. Returns the regions dict after the window closes. If config_path is provided, saves the result…
+L14   class RegionSetupTool(region_names, adb=None, screenshot=None)  - Interactive GUI for defining named screen regions on an Android device screenshot.
+L70     run(config_path=None)  - Open the GUI. Returns the regions dict after the window closes. If config_path is provided, saves the result…
 ```
 
 ## utils/tools/task_scheduler/__init__.py  [stdlib]

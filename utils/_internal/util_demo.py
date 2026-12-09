@@ -74,9 +74,6 @@ class UtilityDemoMixin:
             print('  '.join(row_entries).rstrip())
         print()
 
-    def get_demo_desc(self, menu_dict, key):
-        return next((entry['name'] for entry in menu_dict if entry['key'] == key), 'Unknown demo')
-
     def _run_lib_demo_params_entry(self, instance, entry: dict):
         """Prompt for each input defined in a lib_demo_params entry and call the function."""
         kwargs = {}
@@ -109,50 +106,22 @@ class UtilityDemoMixin:
 
         return call_demo_function(instance, entry, kwargs)
 
-    # Interactive CLI demo of a class from its lib_demo_params (else lib_demo_dict / lib_demo); returns the last result
+    # Interactive CLI demo of a class from its lib_demo_params; returns the last result
     def demo(self, _class):
-        instr_has_lib_demo_params = hasattr(_class, 'lib_demo_params')
-        instr_has_lib_demo_dict   = hasattr(_class, 'lib_demo_dict')
-        instr_has_lib_demo        = hasattr(_class, 'lib_demo')
-
-        # lib_demo_params takes precedence — auto-driven CLI (no lib_demo() needed).
-        if instr_has_lib_demo_params:
-            menu = [{'key': e['key'], 'name': e['name']} for e in _class.lib_demo_params]
-            last_result = None
-            while True:
-                self.show_demo_menu(menu)
-                key = input('Enter demo number (q to quit): ').strip().lower()
-                if key in ('q', 'quit', 'exit'):
-                    return last_result
-                entry = next((e for e in _class.lib_demo_params if e['key'] == key), None)
-                if entry is None:
-                    print('Unknown demo number entered.')
-                    continue
-                last_result = self._run_lib_demo_params_entry(_class, entry)
-                if last_result is not None:
-                    print(last_result)
-
-        # Legacy path: lib_demo_dict + lib_demo().
-        if not instr_has_lib_demo_dict and not instr_has_lib_demo:
-            print('This lib has no demo functions.')
+        if not hasattr(_class, 'lib_demo_params'):
+            print('This class has no lib_demo_params.')
             return None
-
-        if not instr_has_lib_demo_dict and instr_has_lib_demo:
-            result = _class.lib_demo()
-            return result
-
-        if instr_has_lib_demo_dict and instr_has_lib_demo:
-            self.show_demo_menu(_class.lib_demo_dict)
-
-        demo_num = input('Enter demo number: ')
-
-        demo_num = demo_num.lower()
-        demo_desc = self.get_demo_desc(_class.lib_demo_dict, demo_num)
-        if demo_desc == 'Unknown demo':
-            print('Unknown demo number entered.')
-            return None
-        try:
-            result = _class.lib_demo(demo_desc)
-            return result
-        finally:
-            pass
+        menu = [{'key': e['key'], 'name': e['name']} for e in _class.lib_demo_params]
+        last_result = None
+        while True:
+            self.show_demo_menu(menu)
+            key = input('Enter demo number (q to quit): ').strip().lower()
+            if key in ('q', 'quit', 'exit'):
+                return last_result
+            entry = next((e for e in _class.lib_demo_params if e['key'] == key), None)
+            if entry is None:
+                print('Unknown demo number entered.')
+                continue
+            last_result = self._run_lib_demo_params_entry(_class, entry)
+            if last_result is not None:
+                print(last_result)

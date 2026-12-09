@@ -1,9 +1,4 @@
-import sys, os as _os
-if __name__ == '__main__':
-    sys.path.insert(0, _os.path.join(_os.path.dirname(__file__), '..', '..', '..'))
-    from utils.utilities import UtilityFunctions
-else:
-    from ..utilities import UtilityFunctions
+from ..utilities import UtilityFunctions
 utils = UtilityFunctions()
 
 from .math_utils import EquationSolver
@@ -115,8 +110,3 @@ class Electronics:
             {'label': 'Vout', 'name': 'Vout', 'type': float, 'default': None, 'allow_empty': True, 'width': '80px'},
         ]},
     ]
-
-
-if __name__ == '__main__':
-    elec = Electronics()
-    utils.demo(elec)

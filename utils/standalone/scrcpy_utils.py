@@ -14,11 +14,7 @@ the screen and scale them by `AdbUtils.get_screen_size()` before tapping.
 Capture is Windows-only (WindowManager: pygetwindow + win32gui); needs mss, opencv-python, numpy.
 """
 import sys, os as _os
-if __name__ == '__main__':
-    sys.path.insert(0, _os.path.join(_os.path.dirname(__file__), '..', '..', '..'))
-    from utils.utilities import UtilityFunctions
-else:
-    from ..utilities import UtilityFunctions
+from ..utilities import UtilityFunctions
 utils = UtilityFunctions()
 
 import os
@@ -173,7 +169,8 @@ def launch_scrcpy(window_title: str = 'scrcpy', exe: str | None = None, serial: 
 
 
 if __name__ == '__main__':
-    # Smoke test: launch/attach, grab one frame, save it, close scrcpy if we started it
+    # Smoke test: launch/attach, grab one frame, save it, close scrcpy if we started it.
+    # Run as a module (relative imports): python -m utils.standalone.scrcpy_utils
     import cv2
     print('scrcpy:', find_scrcpy(), '| adb:', resolve_adb())
     cap = launch_scrcpy('scrcpy_utils_test', adb_path=resolve_adb())

@@ -1,9 +1,4 @@
-import sys, os as _os
-if __name__ == '__main__':
-    sys.path.insert(0, _os.path.join(_os.path.dirname(__file__), '..', '..', '..'))
-    from utils.utilities import UtilityFunctions
-else:
-    from ..utilities import UtilityFunctions
+from ..utilities import UtilityFunctions
 
 utils = UtilityFunctions()
 
@@ -107,8 +102,3 @@ class Cryptography:
             {'label': 'Blob', 'name': 'blob', 'type': str, 'default': '', 'width': '150px'},
         ]},
     ]
-
-
-if __name__ == '__main__':
-    crypto = Cryptography()
-    utils.demo(crypto)

@@ -1,9 +1,4 @@
-import sys, os as _os
-if __name__ == '__main__':
-    sys.path.insert(0, _os.path.join(_os.path.dirname(__file__), '..', '..', '..'))
-    from utils.utilities import UtilityFunctions
-else:
-    from ..utilities import UtilityFunctions
+from ..utilities import UtilityFunctions
 utils = UtilityFunctions()
 utils.exit_if_module_missing('numpy')
 
@@ -429,8 +424,3 @@ class AdbUtils:
             {'label': 'Photos only (exclude videos)', 'name': 'photos_only', 'type': bool, 'default': False},
         ]},
     ]
-
-
-if __name__ == '__main__':
-    adb = AdbUtils()
-    utils.demo(adb)

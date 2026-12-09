@@ -25,9 +25,6 @@ class Widgets:
         self.show_widget_on_create = True
         self.continuous_update = False
 
-    def demo(self):
-        _ = self.Button(description='Click Me!', cb=lambda x: setattr(x, 'description', 'Clicked!'))
-
     def default_cb(self, sender=None):
         return
 

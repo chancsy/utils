@@ -1,9 +1,4 @@
-import sys, os as _os
-if __name__ == '__main__':
-    sys.path.insert(0, _os.path.join(_os.path.dirname(__file__), '..', '..', '..'))
-    from utils.utilities import UtilityFunctions
-else:
-    from ..utilities import UtilityFunctions
+from ..utilities import UtilityFunctions
 utils = UtilityFunctions()
 
 utils.exit_if_module_missing('numpy')
@@ -291,7 +286,3 @@ class EquationSolver:
 
         result = self._sympy_solve(self.equation.subs(knowns), unknowns[0])
         return result[0] if result else None
-
-if __name__ == '__main__':
-    math = MathUtils()
-    utils.demo(math)

@@ -34,11 +34,12 @@ pip install -e "lib-utils[scrcpy]"     # standalone/scrcpy_utils (Windows): [win
 utils/
 ├── __init__.py             # re-exports UtilityFunctions via wildcard import
 ├── utilities.py            # UtilityFunctions class (all _internal mixins composed here)
+├── demo.py                 # demo menu: every standalone class with lib_demo_params (see Interactive demo)
 ├── _internal/              # core mixins — always available, no optional deps
 │   ├── util_binary.py      # struct packing, bit ops, hex/base64 helpers
 │   ├── util_collections.py # list/dict helpers
 │   ├── util_dataframe.py   # pandas DataFrame helpers          [requires: pandas]
-│   ├── util_demo.py        # interactive CLI/widget demo runner
+│   ├── util_demo.py        # CLI demo runner for lib_demo_params (utils.demo); menu printing
 │   ├── util_filesystem.py  # file/directory helpers
 │   ├── util_ipython.py     # IPython display helpers           [requires: IPython]
 │   ├── util_lan_monitor.py # LAN heartbeat client/server
@@ -62,26 +63,26 @@ utils/
 │   ├── slack_utils.py          [requires: slack_sdk]
 │   ├── solidworks_pdm_utils.py [requires: pywin32] (Windows only — SolidWorks PDM must be installed)
 │   ├── sql_utils.py            [requires: pyodbc]
-│   ├── scrcpy_utils.py         [requires: mss, opencv-python, numpy + win_automation_utils deps] (Windows) — find scrcpy and the adb to pair with it, launch / attach to its window, grab frames (fast alternative to adb screencap)
+│   ├── scrcpy_utils.py         [requires: mss, opencv-python, numpy + win_automation_utils deps] (Windows) — find scrcpy and the adb to pair with it, launch / attach to its window, grab frames (fast alternative to adb screencap); smoke test: python -m utils.standalone.scrcpy_utils
 │   ├── sqlite_utils.py         [stdlib only]
 │   ├── ui_utils.py             [stdlib only — tkinter]
 │   ├── widget_utils.py         [requires: ipywidgets, IPython] (Jupyter only)
 │   ├── win_automation_utils.py [requires: pywin32, pygetwindow, pyautogui, pynput, pycaw] (Windows only)
 │   └── win_service_utils.py    [requires: pywin32] (Windows) — Python Windows services: install / uninstall (UAC on demand), start / stop, restart on crash, pre-shutdown time, non-admin control; ServiceBase
-└── tools/                  # apps, not the core library: a UI plus its API each — run directly or import to orchestrate; need the [tools] extra (region_setup: [cv])
+└── tools/                  # apps, not the core library: a UI plus its API each — open launcher.py (or a tool's UI file) as a notebook, or import to orchestrate; need the [tools] extra (region_setup: [cv])
     ├── env_path_editor/        [UI: ipywidgets] (Windows) — view/check/edit the User and System PATH, with backup
     │   └── env_path_editor.py        # py:percent UI; API in __init__.py (e.g. update_user_path)
     ├── hotkey_launcher/        [no extra packages; UI: ipywidgets] (Windows) — system-wide hotkeys (RegisterHotKey) that open programs: Ctrl+Alt+ defaults for Windows / Office apps plus your own exe / path / URL and key combos in the tool folder's user_hotkeys.ini (git-ignored; defaults.ini until then); a combo another program owns shows as taken
     │   ├── hotkey_launcher.py        # py:percent UI: edit / record / test / save, listen in the kernel; API in __init__.py (load, save, check, launch, HotkeyListener, record_hotkey)
     │   └── __main__.py               # console runner: python -m utils.tools.hotkey_launcher (exit hotkey Ctrl+Alt+F12 or Ctrl+C)
     ├── idle_keepalive.py       [no extra packages] (Windows) — console script: asks an interval, then after each interval without input sends a zero-distance mouse move (resets the idle timer: Teams stays Available, no screen saver / idle lock; the cursor doesn't move). API: keep_alive(), idle_seconds(), nudge()
-    ├── launcher.py             [UI: ipywidgets] — one button per tool folder with a tool.toml (name, entry, description); embedded by another project's tools_launcher.py
+    ├── launcher.py             [UI: ipywidgets] — one button per tool folder with a tool.toml (name, entry, description); run it as a notebook, or embed show_gui()
     ├── pdm_file_downloader/    [requires: pywin32, SolidWorks PDM client; UI: ipywidgets] (Windows) — search a PDM vault by item name, filter / sort, download copies; without the PDM client only a warning + "Show UI anyway"
     │   └── pdm_file_downloader.py    # py:percent UI, show_gui(**kwargs): vault, look_in, dest; API in __init__.py (pdm_missing, is_markup, download_files)
     ├── portable_apps_manager/[requires: requests, truststore, ipywidgets; 7-Zip for .7z assets] (Windows) — deploy/track/update portable apps from GitHub releases or download URLs
     │   ├── portable_apps_manager.py  # py:percent UI; registry is <root>/portable_apps.ini, install manifests in <root>/portable_apps.manifests/
     │   └── apps_catalog.ini          # shared recipes: how each app is best tracked (Add → From catalog)
-    ├── region_setup.py         [requires: opencv-python, numpy, tkinter] — ADB screen region selector
+    ├── region_setup.py         [requires: opencv-python, numpy, tkinter] — ADB screen region selector; test: python -m utils.tools.region_setup <screenshot.png>
     ├── task_scheduler/         [requires: pywin32; UI: ipywidgets] (Windows) — add/list/enable/disable/run/stop/remove scheduled tasks
     │   ├── task_scheduler.py         # py:percent UI; API in __init__.py (e.g. add_python_script)
     │   └── _elevated.py              # the calls the elevated helper (standalone/elevate_utils) may make: a UAC prompt only for changes that need administrator rights
@@ -120,9 +121,9 @@ from utils.standalone.win_automation_utils import WindowManager, InputSimulator,
 from utils.standalone import win_service_utils as ws                     # Windows only: ws.install(...), ws.start(...), ws.ServiceBase
 from utils.standalone import elevate_utils                               # Windows only: elevate_utils.call(module, requests, description)
 
-# Tools — import to orchestrate, or run directly
+# Tools — import to orchestrate, or open the UI file as a notebook
 from utils.tools.region_setup import RegionSetupTool
-from utils.tools.launcher import show_gui, discover_tools                        # all tools with a tool.toml
+from utils.tools.launcher import show_gui, discover_tools                        # all tools with a tool.toml (or run launcher.py as a notebook)
 from utils.tools.env_path_editor.env_path_editor import show_gui                # Jupyter: display(show_gui())
 from utils.tools.env_path_editor import update_user_path, add_user_path, in_path  # no UI
 from utils.tools.hotkey_launcher.hotkey_launcher import show_gui                # Jupyter: display(show_gui()); console: python -m utils.tools.hotkey_launcher
@@ -163,15 +164,19 @@ else (e.g. `jupyterlab`) in a consuming project's own requirements.
 
 ## Interactive demo
 
-`demo.py` is a [Jupytext](https://jupytext.readthedocs.io) light-format Python file (cells delimited by `# %%`). Open it directly in VS Code with the Jupyter extension or run it as a plain script.
+`utils/demo.py` is the one place to try the standalone modules. It is a [Jupytext](https://jupytext.readthedocs.io) py:percent file (cells delimited by `# %%`): open it in VS Code with the Jupyter extension, or run it as a plain script (`python utils/demo.py`).
 
 **What it does:**
 
-- Auto-discovers every class with a `lib_demo_params`, `lib_demo`, or `demo` method across `utils._internal` and `utils.standalone`
-- Skips modules whose optional dependencies are not installed (shows a skipped list with the reason)
-- Presents a numbered menu — enter a number to launch that module's demo
-- In Jupyter: renders an interactive widget UI (`build_lib_demo_widget`) for classes with `lib_demo_params`
-- In a plain terminal: falls back to `utils.demo()` CLI mode
+- Lists every class in `utils.standalone` that has a `lib_demo_params` list, found by reading the source files: nothing is imported until you pick one
+- Presents a numbered menu — enter a number to launch that class's demo
+- Only the picked module is imported; if its optional packages are missing, it says so and nothing else is affected
+- In Jupyter: renders an interactive widget UI (`build_lib_demo_widget`)
+- In a plain terminal: a text menu (`utils.demo()`)
+
+To give a class a demo, add a `lib_demo_params` list to it (see any standalone module); it shows up in the menu automatically. The standalone modules have no `__main__` demo blocks of their own.
+
+The tools have their own launcher: open `utils/tools/launcher.py` as a notebook for one button per tool.
 
 ## Security audit (`pip-audit`)
 
