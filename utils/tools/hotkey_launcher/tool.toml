@@ -1,0 +1,3 @@
+name        = "Hotkey Launcher"
+entry       = "utils.tools.hotkey_launcher.hotkey_launcher:show_gui"
+description = "System-wide keyboard shortcuts that open programs: Windows defaults plus your own exe paths and key combos"

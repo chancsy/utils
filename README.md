@@ -71,6 +71,9 @@ utils/
 └── tools/                  # apps, not the core library: a UI plus its API each — run directly or import to orchestrate; need the [tools] extra (region_setup: [cv])
     ├── env_path_editor/        [UI: ipywidgets] (Windows) — view/check/edit the User and System PATH, with backup
     │   └── env_path_editor.py        # py:percent UI; API in __init__.py (e.g. update_user_path)
+    ├── hotkey_launcher/        [no extra packages; UI: ipywidgets] (Windows) — system-wide hotkeys (RegisterHotKey) that open programs: Ctrl+Alt+ defaults for Windows / Office apps plus your own exe / path / URL and key combos in the tool folder's user_hotkeys.ini (git-ignored; defaults.ini until then); a combo another program owns shows as taken
+    │   ├── hotkey_launcher.py        # py:percent UI: edit / record / test / save, listen in the kernel; API in __init__.py (load, save, check, launch, HotkeyListener, record_hotkey)
+    │   └── __main__.py               # console runner: python -m utils.tools.hotkey_launcher (exit hotkey Ctrl+Alt+F12 or Ctrl+C)
     ├── idle_keepalive.py       [no extra packages] (Windows) — console script: asks an interval, then after each interval without input sends a zero-distance mouse move (resets the idle timer: Teams stays Available, no screen saver / idle lock; the cursor doesn't move). API: keep_alive(), idle_seconds(), nudge()
     ├── launcher.py             [UI: ipywidgets] — one button per tool folder with a tool.toml (name, entry, description); embedded by another project's tools_launcher.py
     ├── pdm_file_downloader/    [requires: pywin32, SolidWorks PDM client; UI: ipywidgets] (Windows) — search a PDM vault by item name, filter / sort, download copies; without the PDM client only a warning + "Show UI anyway"
@@ -122,6 +125,8 @@ from utils.tools.region_setup import RegionSetupTool
 from utils.tools.launcher import show_gui, discover_tools                        # all tools with a tool.toml
 from utils.tools.env_path_editor.env_path_editor import show_gui                # Jupyter: display(show_gui())
 from utils.tools.env_path_editor import update_user_path, add_user_path, in_path  # no UI
+from utils.tools.hotkey_launcher.hotkey_launcher import show_gui                # Jupyter: display(show_gui()); console: python -m utils.tools.hotkey_launcher
+from utils.tools.hotkey_launcher import load, save, check, launch, HotkeyListener, record_hotkey, run  # no UI
 from utils.tools.pdm_file_downloader.pdm_file_downloader import show_gui        # Jupyter: display(show_gui(look_in=r'C:\PDM Vault\Projects'))
 from utils.tools.pdm_file_downloader import pdm_missing, is_markup, download_files  # no UI
 from utils.tools.portable_apps_manager.portable_apps_manager import show_gui    # Jupyter: display(show_gui())

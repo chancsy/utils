@@ -2,3 +2,4 @@
 __pycache__
 .wip
 _jupytext-sync-ipynb
+utils/tools/hotkey_launcher/user_hotkeys.ini

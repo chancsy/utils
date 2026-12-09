@@ -14,65 +14,69 @@ explicitly, e.g. `from utils.standalone.sqlite_utils import SQLite`.
 
 ## Contents (path  [deps]  API.md lines  top-level names)
 ```
-utils/utilities.py  [stdlib]  L78-96  UtilityFunctions, TestClass
-utils/_internal/util_binary.py  [stdlib]  L98-123  UtilityBinaryMixin
-utils/_internal/util_collections.py  [stdlib]  L125-133  UtilityCollectionsMixin
-utils/_internal/util_dataframe.py  [needs: pandas]  L135-142  UtilityDataFrameMixin
-utils/_internal/util_demo.py  [stdlib]  L144-153  resolve_demo_input, call_demo_function, UtilityDemoMixin  - Coerce a single raw user value (from CLI or widget) according to an inp-dict…
-utils/_internal/util_filesystem.py  [stdlib]  L155-178  UtilityFilesystemMixin
-utils/_internal/util_ipython.py  [needs: IPython]  L180-197  UtilityIPythonMixin
-utils/_internal/util_lan_monitor.py  [stdlib]  L199-209  LanMonitorClient, LanMonitorServer
-utils/_internal/util_output.py  [stdlib]  L211-222  TeeStringIO, UtilityOutputMixin
-utils/_internal/util_runtime.py  [needs: gitinfo, requests]  L224-249  UtilityRuntimeMixin
-utils/_internal/util_testing.py  [stdlib]  L251-255  UtilityTestingMixin
-utils/_internal/util_text.py  [stdlib]  L257-277  UtilityTextMixin
-utils/_internal/util_threads.py  [stdlib]  L279-282  UtilityThreadMixin
-utils/_internal/util_time.py  [stdlib]  L284-302  UtilityTimeMixin
-utils/_internal/util_web.py  [needs: IPython, requests, truststore]  L304-323  UtilityWebMixin
-utils/standalone/adb_utils.py  [needs: cv2, numpy]  L325-353  AdbUtils
-utils/standalone/clipboard_utils.py  [needs: pyperclip]  L355-360  Clipboard
-utils/standalone/cryptography_utils.py  [needs: cryptography]  L362-371  Cryptography
-utils/standalone/electronics_utils.py  [needs: eseries]  L373-384  Electronics
-utils/standalone/elevate_utils.py  [needs: pythoncom, pywintypes, win32api, win32com, win32con, win32cred, win32event, win32process]  L386-395  ElevationError, is_admin, current_user, ask_password, params, call  - On-demand elevation: run a batch of a module's own calls in a short-lived…
-utils/standalone/git_actions.py  [stdlib]  L397-417  git_clone_bare, git_fetch, git_fetch_all, git_last_commit_info, git_archive_zip, git_checkout, … (+11)  - Thin subprocess wrappers for driving git as an action against an arbitrary repo…
-utils/standalone/log_actions.py  [stdlib]  L419-431  new_log, latest_log, add_lines, PrintLogger, print_logging_start, print_logging_end, … (+1)  - Generic session-wide print() logging to disk.
-utils/standalone/math_utils.py  [needs: numpy, sympy]  L433-452  IntegerLimits, MathUtils, EquationSolver
-utils/standalone/pdf_utils.py  [needs: pikepdf]  L454-463  PdfUtils
-utils/standalone/playwright_actions.py  [needs: playwright]  L465-472  PlaywrightUtils
-utils/standalone/scrcpy_utils.py  [needs: cv2]  L474-486  find_scrcpy, scrcpy_adb, resolve_adb, ScrcpyCapture, launch_scrcpy  - scrcpy (Android screen mirroring) helpers: find scrcpy and the adb to pair with…
-utils/standalone/selenium_utils.py  [needs: selenium, webdriver_manager]  L488-503  SeleniumUtils
-utils/standalone/slack_utils.py  [needs: slack_sdk]  L505-510  SlackUtils
-utils/standalone/solidworks_pdm_utils.py  [needs: pythoncom, win32com]  L512-529  SolidWorksPDM  - SolidWorks PDM Vault utilities.
-utils/standalone/sql_utils.py  [needs: pandas, pyodbc]  L531-538  SQL
-utils/standalone/sqlite_utils.py  [stdlib]  L540-554  SQLite
-utils/standalone/ui_utils.py  [stdlib]  L556-564  UIUtils
-utils/standalone/widget_utils.py  [needs: IPython, ipywidgets]  L566-599  Widgets, MultiSelectMoveButtons, TabbedTextareaPanel, build_lib_demo_widget, LogPanel, WidgetStdout, … (+1)
-utils/standalone/win_automation_utils.py  [needs: cv2, mss, numpy, pyautogui, pycaw, pygetwindow, pynput, win32gui]  L601-625  WindowSize, WindowPos, MousePos, WindowInfo, WindowManager, InputSimulator
-utils/standalone/win_service_utils.py  [needs: pywintypes, servicemanager, win32api, win32con, win32security, win32service, win32serviceutil]  L627-661  ServiceError, set_notify, ServiceInfo, host_exe, dll_dirs, check_password, … (+17)  - Windows services in Python (pywin32, Windows only): install / uninstall, start…
-utils/tools/env_path_editor/__init__.py  [stdlib]  L663-670  in_path, update_user_path, add_user_path, remove_user_path  - Env Path Editor - view, check and edit the Windows User / System PATH.
-utils/tools/env_path_editor/_winpath.py  [stdlib]  L672-693  Scope, PathWriteError, is_admin, expand, normalize, EntryCheck, … (+11)
-utils/tools/env_path_editor/env_path_editor.py  [needs: IPython]  L695-700  EnvPathEditorGUI, show_gui  - Env Path Editor View, check and edit the Windows **User** and **System** PATH…
-utils/tools/idle_keepalive.py  [stdlib]  L702-709  idle_seconds, nudge, keep_alive, main  - Idle keepalive: stop Windows counting the PC as idle (Teams stays Available, no…
-utils/tools/launcher.py  [needs: IPython]  L711-718  ToolSpec, discover_tools, show_gui  - Find the tools under utils/tools and launch them from one widget (embedded by…
-utils/tools/pdm_file_downloader/__init__.py  [stdlib]  L720-726  pdm_missing, is_markup, download_files  - PDM File Downloader - search a SolidWorks PDM vault by file name and download…
-utils/tools/pdm_file_downloader/pdm_file_downloader.py  [needs: IPython]  L728-733  PdmFileDownloaderGUI, show_gui  - PDM File Downloader Search a SolidWorks PDM vault by item name (several at…
-utils/tools/portable_apps_manager/_catalog.py  [stdlib]  L735-741  CatalogEntry, load_catalog, recipe, save_to_catalog
-utils/tools/portable_apps_manager/_config.py  [stdlib]  L743-761  AppSpec, AppsConfig
-utils/tools/portable_apps_manager/_http.py  [needs: requests, truststore]  L763-766  PrerequisiteError
-utils/tools/portable_apps_manager/_installer.py  [needs: requests]  L768-776  InstallError, Plan
-utils/tools/portable_apps_manager/_manifest.py  [stdlib]  L778-782  Manifest
-utils/tools/portable_apps_manager/_sources.py  [needs: requests]  L784-797  SourceError, parse_repo, match_assets, suggest_name, suggest_pattern, UrlProbe, … (+3)
-utils/tools/portable_apps_manager/_updater.py  [stdlib]  L799-807  ManifestWriteError, check, prepare, finish, untrack, folder_missing
-utils/tools/portable_apps_manager/portable_apps_manager.py  [needs: IPython]  L809-814  PortableAppsGUI, show_gui  - Portable Apps Manager Deploy, track, update and remove portable Windows apps…
-utils/tools/region_setup.py  [needs: PIL, cv2, numpy]  L816-820  RegionSetupTool
-utils/tools/task_scheduler/__init__.py  [stdlib]  L822-827  default_python, add_python_script  - Task Scheduler - add, list, enable / disable, run / stop and remove Windows…
-utils/tools/task_scheduler/_winsched.py  [needs: pythoncom, pywintypes, win32api, win32com]  L829-858  TaskSchedulerError, ask_password, needs_admin, set_notify, result_text, Trigger, … (+18)
-utils/tools/task_scheduler/task_scheduler.py  [needs: IPython]  L860-865  TaskSchedulerGUI, show_gui  - Task Scheduler List, add, enable / disable, run, stop and remove Windows…
-utils/tools/winget_manager/__init__.py  [stdlib]  L867-871  winget_version  - Winget Manager - search, install, update and uninstall packages with winget…
-utils/tools/winget_manager/_inventory.py  [stdlib]  L873-881  Package, enrich, list_installed
-utils/tools/winget_manager/_settings.py  [stdlib]  L883-890  SettingsError, get_downloader, has_backup, set_downloader, revert_settings
-utils/tools/winget_manager/_winget.py  [stdlib]  L892-902  WingetError, SearchResult, run, search, install, upgrade, … (+1)
-utils/tools/winget_manager/winget_manager.py  [needs: IPython]  L904-909  WingetManagerGUI, show_gui  - Winget Manager Search, install, update and uninstall Windows packages with…
+utils/utilities.py  [stdlib]  L82-100  UtilityFunctions, TestClass
+utils/_internal/util_binary.py  [stdlib]  L102-127  UtilityBinaryMixin
+utils/_internal/util_collections.py  [stdlib]  L129-137  UtilityCollectionsMixin
+utils/_internal/util_dataframe.py  [needs: pandas]  L139-146  UtilityDataFrameMixin
+utils/_internal/util_demo.py  [stdlib]  L148-157  resolve_demo_input, call_demo_function, UtilityDemoMixin  - Coerce a single raw user value (from CLI or widget) according to an inp-dict…
+utils/_internal/util_filesystem.py  [stdlib]  L159-182  UtilityFilesystemMixin
+utils/_internal/util_ipython.py  [needs: IPython]  L184-201  UtilityIPythonMixin
+utils/_internal/util_lan_monitor.py  [stdlib]  L203-213  LanMonitorClient, LanMonitorServer
+utils/_internal/util_output.py  [stdlib]  L215-226  TeeStringIO, UtilityOutputMixin
+utils/_internal/util_runtime.py  [needs: gitinfo, requests]  L228-253  UtilityRuntimeMixin
+utils/_internal/util_testing.py  [stdlib]  L255-259  UtilityTestingMixin
+utils/_internal/util_text.py  [stdlib]  L261-281  UtilityTextMixin
+utils/_internal/util_threads.py  [stdlib]  L283-286  UtilityThreadMixin
+utils/_internal/util_time.py  [stdlib]  L288-306  UtilityTimeMixin
+utils/_internal/util_web.py  [needs: IPython, requests, truststore]  L308-327  UtilityWebMixin
+utils/standalone/adb_utils.py  [needs: cv2, numpy]  L329-357  AdbUtils
+utils/standalone/clipboard_utils.py  [needs: pyperclip]  L359-364  Clipboard
+utils/standalone/cryptography_utils.py  [needs: cryptography]  L366-375  Cryptography
+utils/standalone/electronics_utils.py  [needs: eseries]  L377-388  Electronics
+utils/standalone/elevate_utils.py  [needs: pythoncom, pywintypes, win32api, win32com, win32con, win32cred, win32event, win32process]  L390-399  ElevationError, is_admin, current_user, ask_password, params, call  - On-demand elevation: run a batch of a module's own calls in a short-lived…
+utils/standalone/git_actions.py  [stdlib]  L401-421  git_clone_bare, git_fetch, git_fetch_all, git_last_commit_info, git_archive_zip, git_checkout, … (+11)  - Thin subprocess wrappers for driving git as an action against an arbitrary repo…
+utils/standalone/log_actions.py  [stdlib]  L423-435  new_log, latest_log, add_lines, PrintLogger, print_logging_start, print_logging_end, … (+1)  - Generic session-wide print() logging to disk.
+utils/standalone/math_utils.py  [needs: numpy, sympy]  L437-456  IntegerLimits, MathUtils, EquationSolver
+utils/standalone/pdf_utils.py  [needs: pikepdf]  L458-467  PdfUtils
+utils/standalone/playwright_actions.py  [needs: playwright]  L469-476  PlaywrightUtils
+utils/standalone/scrcpy_utils.py  [needs: cv2]  L478-490  find_scrcpy, scrcpy_adb, resolve_adb, ScrcpyCapture, launch_scrcpy  - scrcpy (Android screen mirroring) helpers: find scrcpy and the adb to pair with…
+utils/standalone/selenium_utils.py  [needs: selenium, webdriver_manager]  L492-507  SeleniumUtils
+utils/standalone/slack_utils.py  [needs: slack_sdk]  L509-514  SlackUtils
+utils/standalone/solidworks_pdm_utils.py  [needs: pythoncom, win32com]  L516-533  SolidWorksPDM  - SolidWorks PDM Vault utilities.
+utils/standalone/sql_utils.py  [needs: pandas, pyodbc]  L535-542  SQL
+utils/standalone/sqlite_utils.py  [stdlib]  L544-558  SQLite
+utils/standalone/ui_utils.py  [stdlib]  L560-568  UIUtils
+utils/standalone/widget_utils.py  [needs: IPython, ipywidgets]  L570-603  Widgets, MultiSelectMoveButtons, TabbedTextareaPanel, build_lib_demo_widget, LogPanel, WidgetStdout, … (+1)
+utils/standalone/win_automation_utils.py  [needs: cv2, mss, numpy, pyautogui, pycaw, pygetwindow, pynput, win32gui]  L605-629  WindowSize, WindowPos, MousePos, WindowInfo, WindowManager, InputSimulator
+utils/standalone/win_service_utils.py  [needs: pywintypes, servicemanager, win32api, win32con, win32security, win32service, win32serviceutil]  L631-665  ServiceError, set_notify, ServiceInfo, host_exe, dll_dirs, check_password, … (+17)  - Windows services in Python (pywin32, Windows only): install / uninstall, start…
+utils/tools/env_path_editor/__init__.py  [stdlib]  L667-674  in_path, update_user_path, add_user_path, remove_user_path  - Env Path Editor - view, check and edit the Windows User / System PATH.
+utils/tools/env_path_editor/_winpath.py  [stdlib]  L676-697  Scope, PathWriteError, is_admin, expand, normalize, EntryCheck, … (+11)
+utils/tools/env_path_editor/env_path_editor.py  [needs: IPython]  L699-704  EnvPathEditorGUI, show_gui  - Env Path Editor View, check and edit the Windows **User** and **System** PATH…
+utils/tools/hotkey_launcher/_config.py  [stdlib]  L706-717  Binding, Settings, defaults, presets, load, save, … (+3)
+utils/tools/hotkey_launcher/_hotkeys.py  [stdlib]  L719-734  parse_hotkey, format_hotkey, normalize_hotkey, HotkeyRecorder, record_hotkey, HotkeyListener
+utils/tools/hotkey_launcher/_runner.py  [stdlib]  L736-739  run
+utils/tools/hotkey_launcher/hotkey_launcher.py  [needs: IPython]  L741-746  HotkeyLauncherGUI, show_gui  - Hotkey Launcher System-wide keyboard shortcuts that open programs.
+utils/tools/idle_keepalive.py  [stdlib]  L748-755  idle_seconds, nudge, keep_alive, main  - Idle keepalive: stop Windows counting the PC as idle (Teams stays Available, no…
+utils/tools/launcher.py  [needs: IPython]  L757-764  ToolSpec, discover_tools, show_gui  - Find the tools under utils/tools and launch them from one widget (embedded by…
+utils/tools/pdm_file_downloader/__init__.py  [stdlib]  L766-772  pdm_missing, is_markup, download_files  - PDM File Downloader - search a SolidWorks PDM vault by file name and download…
+utils/tools/pdm_file_downloader/pdm_file_downloader.py  [needs: IPython]  L774-779  PdmFileDownloaderGUI, show_gui  - PDM File Downloader Search a SolidWorks PDM vault by item name (several at…
+utils/tools/portable_apps_manager/_catalog.py  [stdlib]  L781-787  CatalogEntry, load_catalog, recipe, save_to_catalog
+utils/tools/portable_apps_manager/_config.py  [stdlib]  L789-807  AppSpec, AppsConfig
+utils/tools/portable_apps_manager/_http.py  [needs: requests, truststore]  L809-812  PrerequisiteError
+utils/tools/portable_apps_manager/_installer.py  [needs: requests]  L814-822  InstallError, Plan
+utils/tools/portable_apps_manager/_manifest.py  [stdlib]  L824-828  Manifest
+utils/tools/portable_apps_manager/_sources.py  [needs: requests]  L830-843  SourceError, parse_repo, match_assets, suggest_name, suggest_pattern, UrlProbe, … (+3)
+utils/tools/portable_apps_manager/_updater.py  [stdlib]  L845-853  ManifestWriteError, check, prepare, finish, untrack, folder_missing
+utils/tools/portable_apps_manager/portable_apps_manager.py  [needs: IPython]  L855-860  PortableAppsGUI, show_gui  - Portable Apps Manager Deploy, track, update and remove portable Windows apps…
+utils/tools/region_setup.py  [needs: PIL, cv2, numpy]  L862-866  RegionSetupTool
+utils/tools/task_scheduler/__init__.py  [stdlib]  L868-873  default_python, add_python_script  - Task Scheduler - add, list, enable / disable, run / stop and remove Windows…
+utils/tools/task_scheduler/_winsched.py  [needs: pythoncom, pywintypes, win32api, win32com]  L875-904  TaskSchedulerError, ask_password, needs_admin, set_notify, result_text, Trigger, … (+18)
+utils/tools/task_scheduler/task_scheduler.py  [needs: IPython]  L906-911  TaskSchedulerGUI, show_gui  - Task Scheduler List, add, enable / disable, run, stop and remove Windows…
+utils/tools/winget_manager/__init__.py  [stdlib]  L913-917  winget_version  - Winget Manager - search, install, update and uninstall packages with winget…
+utils/tools/winget_manager/_inventory.py  [stdlib]  L919-927  Package, enrich, list_installed
+utils/tools/winget_manager/_settings.py  [stdlib]  L929-936  SettingsError, get_downloader, has_backup, set_downloader, revert_settings
+utils/tools/winget_manager/_winget.py  [stdlib]  L938-948  WingetError, SearchResult, run, search, install, upgrade, … (+1)
+utils/tools/winget_manager/winget_manager.py  [needs: IPython]  L950-955  WingetManagerGUI, show_gui  - Winget Manager Search, install, update and uninstall Windows packages with…
 ```
 
 ## utils/utilities.py  [stdlib]
@@ -697,6 +701,48 @@ Env Path Editor View, check and edit the Windows **User** and **System** PATH (r
 ```
 L30   class EnvPathEditorGUI(user_scope=USER, system_scope=SYSTEM)
 L370  show_gui(user_scope=USER, system_scope=SYSTEM)  - Build the Env Path Editor UI and return its top-level widget (for embedding, e.g. tools_launcher).
+```
+
+## utils/tools/hotkey_launcher/_config.py  [stdlib]  (re-exported by utils.tools.hotkey_launcher)
+```
+L43   dataclass Binding(name, hotkey='', target='', args='', start_in='', enabled=True)
+L53   dataclass Settings(exit_hotkey=DEFAULT_EXIT_HOTKEY)
+L77   defaults() -> tuple[list[Binding], Settings]  - (bindings, settings) from defaults.ini next to this file: what load() returns before the user's file exists.
+L82   presets() -> list[Binding]  - The UI's Add list: the defaults (without their hotkeys) then EXTRA_PRESETS.
+L92   load(path=CONFIG_PATH) -> tuple[list[Binding], Settings]  - (bindings, settings) from the INI; the defaults (defaults.ini) if the file doesn't exist.
+L116  save(bindings, settings=None, path=CONFIG_PATH)  - Write the INI (atomically). Raises ValueError listing the problems if check() finds any.
+L143  check(bindings, settings=None) -> list[str]  - One problem text per binding ('' = fine): name, target, hotkey syntax, duplicates (incl. the exit hotkey).
+L198  find_target(target) -> str | None  - Where `target` resolves, roughly as ShellExecute looks: a path, PATH (incl.
+L219  launch(b)  - Open the binding's target with its args and start-in folder (os.startfile = ShellExecute 'open').
+```
+
+## utils/tools/hotkey_launcher/_hotkeys.py  [stdlib]  (re-exported by utils.tools.hotkey_launcher)
+```
+L92   parse_hotkey(text) -> tuple[int, int]  - 'Ctrl+Alt+A' -> (MOD_CONTROL | MOD_ALT, ord('A')). Case and spaces don't matter; modifiers in any order.
+L128  format_hotkey(mods, vk) -> str  - (mods, vk) -> canonical text, e.g. 'Ctrl+Alt+A'.
+L141  normalize_hotkey(text) -> str  - Canonical spelling of `text` ('ctrl + alt + a' -> 'Ctrl+Alt+A'); ValueError if invalid.
+L176  class HotkeyRecorder()  - Learn a hotkey from real key presses: the next key pressed with the modifiers held, e.g. 'Ctrl+Alt+N'.
+L197    running -> bool  (property)
+L200    start(on_done, timeout=10.0)  - Start recording; on_done(hotkey, reason) runs on the recorder thread when it ends.
+L217    cancel()  - Stop recording (on_done gets reason 'cancelled'); no-op if not running.
+L287  record_hotkey(timeout=10.0) -> str | None  - Block until a combo is pressed (see HotkeyRecorder); its text, or None on Esc / timeout.
+L306  class HotkeyListener(on_hotkey, on_error=None)  - Registers hotkeys on its own thread and calls on_hotkey(index) when one is pressed.
+L320    running -> bool  (property)
+L324    statuses -> list[str]  (property)  - Per hotkey given to start(): REGISTERED, TAKEN, or an error message.
+L328    start(hotkeys, timeout=5.0) -> list[str]  - Register `hotkeys` (texts) and start listening; returns one status per hotkey (see `statuses`).
+L350    stop(timeout=5.0)  - Unregister all hotkeys and end the listener thread (no-op if not running).
+```
+
+## utils/tools/hotkey_launcher/_runner.py  [stdlib]  (re-exported by utils.tools.hotkey_launcher)
+```
+L15   run(path=CONFIG_PATH) -> int  - Listen for the bindings in `path` (defaults.ini if it doesn't exist); blocks until the exit hotkey or Ctrl+C.
+```
+
+## utils/tools/hotkey_launcher/hotkey_launcher.py  [needs: IPython]
+Hotkey Launcher System-wide keyboard shortcuts that open programs.
+```
+L37   class HotkeyLauncherGUI(config_path=CONFIG_PATH)
+L349  show_gui(config_path=CONFIG_PATH)  - Build the Hotkey Launcher UI and return its top-level widget (for embedding, e.g. tools_launcher).
 ```
 
 ## utils/tools/idle_keepalive.py  [stdlib]
