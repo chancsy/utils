@@ -26,6 +26,7 @@ MAX_SUMMARY = 110    # summary characters per entry
 # the line number takes you to the full signature.
 SKIP_METHODS = {'lib_demo'}
 SKIP_FILES = {'utils/demo.py'}   # the interactive demo notebook, not importable API
+SKIP_DIRS = {'__pycache__', '.ipynb_checkpoints'}   # Jupyter's checkpoint copies (git-ignored) are not API
 UI_CLASS_SUFFIX = 'GUI'           # tool UI classes: listed, but their methods (widget callbacks) are not
 DIVIDER_PREFIXES = ('──', '--', '==', '##', '**')  # section-divider comments, e.g. '# ── helpers ────'
 STDLIB = set(sys.stdlib_module_names) | {'__future__'}
@@ -229,7 +230,7 @@ def build() -> tuple[str, dict]:
     stats = {'modules': 0, 'entries': 0, 'source_bytes': 0}
     files = sorted(PKG.rglob('*.py'), key=sort_key)
     for path in files:
-        if '__pycache__' in path.parts or path.relative_to(ROOT).as_posix() in SKIP_FILES:
+        if SKIP_DIRS.intersection(path.parts) or path.relative_to(ROOT).as_posix() in SKIP_FILES:
             continue
         source = path.read_text(encoding='utf-8-sig')
         stats['source_bytes'] += len(source.encode('utf-8'))
