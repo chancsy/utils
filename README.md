@@ -56,6 +56,7 @@ utils/
 │   ├── cryptography_utils.py   [requires: cryptography]
 │   ├── electronics_utils.py    [requires: eseries, sympy]
 │   ├── elevate_utils.py        [requires: pywin32] (Windows) — on-demand UAC: a module's listed calls run in a short-lived elevated helper, one prompt per batch; Windows password dialog
+│   ├── image_utils.py          [requires: Pillow] — make_gif: the .jpg / .png files in a folder, in name order, to an animated GIF
 │   ├── log_actions.py          [stdlib only]
 │   ├── math_utils.py           [requires: numpy, sympy]
 │   ├── pdf_utils.py            [requires: pikepdf]
@@ -106,6 +107,7 @@ from utils.standalone.adb_utils import AdbUtils                          # adb.c
 from utils.standalone.clipboard_utils import Clipboard
 from utils.standalone.cryptography_utils import Cryptography
 from utils.standalone.electronics_utils import Electronics
+from utils.standalone.image_utils import ImageUtils                      # ImageUtils().make_gif(r'C:\frames', duration=100)
 from utils.standalone.log_actions import PrintLogger, print_logging_start, print_logging_end, new_log, latest_log, add_lines
 from utils.standalone.math_utils import MathUtils, EquationSolver, IntegerLimits
 from utils.standalone.pdf_utils import PdfUtils
